@@ -139,10 +139,22 @@ export function SoftwareDetailPage({
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Unduh {project.downloadFilename ?? 'Rilis Terbaru'}</span>
               </a>
-            ) : (
+            ) : project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-medium text-white transition-colors hover:bg-[#0284C7]"
+              >
+                <span>Buka layarkata.web.id</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
+
+            {project.isPrivate && (
               <span className="glass-pill inline-flex h-10 items-center gap-2 rounded-full px-4 text-xs font-medium text-slate-700">
                 <Lock className="h-3.5 w-3.5 text-[#0284C7]" aria-hidden="true" />
-                <span>Repositori Privat · Ringkasan Produk</span>
+                <span>Repositori Privat</span>
               </span>
             )}
 

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Copy, Lock, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, Lock, Mail, X } from 'lucide-react';
 import { SOFTWARE_PROJECTS, type ProjectCategory } from '../data/projects';
 import { SITE_CONFIG, type EngineeringNote } from '../data/siteConfig';
 import { buildSoftwareHash, filterProjects } from '../utils/portfolioLogic';
 import { GithubRepoSection } from './GithubRepoSection';
-import { HeroTechShowcase } from './HeroTechShowcase';
 import { SoftwarePreviewFrame } from './SoftwarePreviewFrame';
 
 interface HomePageProps {
@@ -20,7 +19,7 @@ const CATEGORY_TABS: { id: 'all' | ProjectCategory; label: string }[] = [
 export function HomePage({ onOpenSoftware }: HomePageProps) {
   const [selectedCategory, setSelectedCategory] = useState<'all' | ProjectCategory>('all');
   const [activeNote, setActiveNote] = useState<EngineeringNote | null>(null);
-  const [handleCopied, setHandleCopied] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
 
   const visibleProjects = filterProjects(SOFTWARE_PROJECTS, selectedCategory);
 
@@ -35,66 +34,58 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeNote]);
 
-  const handleCopyDomain = () => {
-    setHandleCopied(true);
-    window.setTimeout(() => setHandleCopied(false), 2000);
+  const handleCopyEmail = () => {
+    setEmailCopied(true);
+    window.setTimeout(() => setEmailCopied(false), 2000);
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(SITE_CONFIG.githubUrl).catch(() => {});
+      navigator.clipboard.writeText(SITE_CONFIG.email).catch(() => {});
     }
   };
 
   return (
     <main>
-      {/* Hero Split Section */}
-      <section className="mx-auto max-w-6xl px-5 pt-12 pb-12 sm:px-8 sm:pt-16 sm:pb-16">
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col justify-between lg:col-span-6">
-            <div>
-              <p className="glass-pill inline-flex rounded-full px-3.5 py-1 font-mono text-[11px] font-medium text-slate-700">
-                {SITE_CONFIG.heroKicker}
-              </p>
-              <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-                {SITE_CONFIG.heroTitle}
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-slate-700">
-                {SITE_CONFIG.heroLead}
-              </p>
-            </div>
+      {/* Clean Single-Column Hero */}
+      <section className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16">
+        <div className="max-w-3xl">
+          <p className="glass-pill inline-flex rounded-full px-3.5 py-1 font-mono text-[11px] font-medium text-slate-700">
+            {SITE_CONFIG.heroKicker}
+          </p>
+          <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.12]">
+            {SITE_CONFIG.heroTitle}
+          </h1>
+          <p className="mt-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            {SITE_CONFIG.heroLead}
+          </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#perangkat-lunak"
-                onClick={(event) => {
-                  event.preventDefault();
-                  document
-                    .getElementById('perangkat-lunak')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-950 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#0284C7]"
-              >
-                <span>Lihat Software</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#perangkat-lunak"
+              onClick={(event) => {
+                event.preventDefault();
+                document
+                  .getElementById('perangkat-lunak')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-950 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#0284C7]"
+            >
+              <span>Lihat Software</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
 
-              <a
-                href={SITE_CONFIG.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="glass-pill inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
-              >
-                <span>github.com/{SITE_CONFIG.githubHandle}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <HeroTechShowcase onOpenSoftware={onOpenSoftware} />
+            <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="glass-pill inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
+            >
+              <span>github.com/{SITE_CONFIG.githubHandle}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
         {/* Hero Metrics Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SITE_CONFIG.heroMetrics.map((metric) => (
             <div key={metric.label} className="glass-card rounded-2xl p-5">
               <p className="font-mono text-2xl font-bold text-slate-950 tabular-nums">
@@ -116,7 +107,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs font-bold text-[#0284C7]">
+            <p className="font-mono text-xs font-medium text-[#0284C7]">
               Aplikasi Utama
             </p>
             <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -212,6 +203,16 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
                     <span>GitHub</span>
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                   </a>
+                ) : project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="glass-pill inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
+                  >
+                    <span>layarkata.web.id</span>
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
                 ) : (
                   <span className="font-mono text-[11px] text-slate-500">
                     Repo privat
@@ -221,48 +222,12 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
             </article>
           ))}
         </div>
-
-        {/* Other Public Utilities */}
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {SITE_CONFIG.otherUtilities.map((util) => (
-            <a
-              key={util.name}
-              href={util.url}
-              target="_blank"
-              rel="noreferrer"
-              className="glass-card group flex flex-col justify-between rounded-2xl p-5 transition-transform duration-150 hover:-translate-y-0.5"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-bold text-[#0284C7]">
-                    {util.tag}
-                  </span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#0284C7]"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="mt-2 font-display text-base font-semibold text-slate-950">
-                  {util.name}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                  {util.description}
-                </p>
-              </div>
-              <div className="mt-4 flex items-center gap-3 font-mono text-[11px] text-slate-500">
-                <span>{util.language}</span>
-                <span>·</span>
-                <span>{util.size}</span>
-              </div>
-            </a>
-          ))}
-        </div>
       </section>
 
       {/* Principles */}
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-bold text-[#0284C7]">
+          <p className="font-mono text-xs font-medium text-[#0284C7]">
             Cara Kerja
           </p>
           <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -273,7 +238,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {SITE_CONFIG.principles.map((item) => (
             <div key={item.index} className="glass-card rounded-2xl p-6">
-              <p className="font-mono text-xs font-bold text-[#0284C7]">{item.index}</p>
+              <p className="font-mono text-xs font-medium text-[#0284C7]">{item.index}</p>
               <h3 className="mt-2.5 font-display text-base font-semibold text-slate-950">
                 {item.title}
               </h3>
@@ -291,7 +256,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
         className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"
       >
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-bold text-[#0284C7]">
+          <p className="font-mono text-xs font-medium text-[#0284C7]">
             Teknologi
           </p>
           <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -330,7 +295,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
         className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"
       >
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-bold text-[#0284C7]">
+          <p className="font-mono text-xs font-medium text-[#0284C7]">
             Catatan Teknis
           </p>
           <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -367,49 +332,57 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
         </div>
       </section>
 
-      {/* Contact / Issues */}
+      {/* General Contact */}
       <section
         id="kontak"
         className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-10 pb-20 sm:px-8"
       >
         <div className="glass-card flex flex-col justify-between gap-6 rounded-2xl p-6 sm:p-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-bold text-[#0284C7]">
-              Kontak & Laporan Bug
+            <p className="font-mono text-xs font-medium text-[#0284C7]">
+              Kontak
             </p>
             <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950">
-              Ada kendala rilis atau masukan fitur?
+              Hubungi ASD Official
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Karena situs ini berjalan statis di GitHub Pages, laporan bug, verifikasi
-              checksum, dan permintaan fitur untuk proyek publik ditangani langsung lewat
-              GitHub Issues.
+              Untuk pertanyaan umum, masukan, kerja sama, atau pelaporan kendala terkait
+              proyek di bawah ASD Official, silakan kirim email atau kunjungi profil
+              GitHub kami.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={SITE_CONFIG.issuesUrl}
-              target="_blank"
-              rel="noreferrer"
+              href={`mailto:${SITE_CONFIG.email}`}
               className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-medium text-white transition-colors hover:bg-[#0284C7]"
             >
-              <span>Buka Issues AeroBoost</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Kirim Email</span>
             </a>
 
             <button
               type="button"
-              onClick={handleCopyDomain}
+              onClick={handleCopyEmail}
               className="glass-pill inline-flex h-11 items-center gap-2 rounded-full px-4 font-mono text-xs text-slate-800 transition-colors hover:text-[#0284C7]"
             >
-              <span>github.com/{SITE_CONFIG.githubHandle}</span>
-              {handleCopied ? (
+              <span>{SITE_CONFIG.email}</span>
+              {emailCopied ? (
                 <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
               ) : (
                 <Copy className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
               )}
             </button>
+
+            <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="glass-pill inline-flex h-11 items-center gap-1.5 rounded-full px-4 font-mono text-xs text-slate-800 transition-colors hover:text-[#0284C7]"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
@@ -429,7 +402,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-xs font-bold text-[#0284C7]">
+                <p className="font-mono text-xs font-medium text-[#0284C7]">
                   {activeNote.topic} · {activeNote.date}
                 </p>
                 <h3 className="mt-2 font-display text-xl font-bold text-slate-950 sm:text-2xl">
@@ -453,7 +426,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
             </div>
 
             <div className="mt-6 rounded-xl border border-sky-200/80 bg-sky-50/70 p-4 text-xs leading-relaxed text-slate-800">
-              <span className="font-mono font-bold text-[#0284C7]">Inti: </span>
+              <span className="font-mono font-semibold text-[#0284C7]">Inti: </span>
               {activeNote.takeaway}
             </div>
           </article>

@@ -59,6 +59,7 @@ export interface SoftwareProject {
   platforms: string[];
   stackSummary: string;
   repoUrl?: string;
+  liveUrl?: string;
   downloadUrl?: string;
   downloadFilename?: string;
   summary: string;
@@ -229,112 +230,130 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
   {
     slug: 'layarkata',
     name: 'LayarKata',
-    tagline: 'Asisten teleprompter interview real-time dengan transkripsi suara dan jendela mengambang.',
+    tagline: 'Asisten teleprompter interview real-time dengan transkripsi suara, mode latihan AI, dan jendela mengambang.',
     category: 'web',
     categoryLabel: 'Aplikasi Web',
-    visibilityLabel: 'Aplikasi Web · Privat',
+    visibilityLabel: 'Live Web · Repo Privat',
     isPrivate: true,
-    version: 'Build Aktif',
-    releaseDate: 'Desember 2026',
+    version: 'v1.5.1',
+    releaseDate: '07 Desember 2026',
     license: 'Privat',
-    platforms: ['Browser Modern (Desktop)', 'Web Audio API'],
-    stackSummary: 'TypeScript · React · Web Audio API',
+    platforms: ['Web App (layarkata.web.id)', 'Browser Desktop Modern'],
+    stackSummary: 'React 19 · TypeScript · Node.js Worker · Firebase',
+    liveUrl: 'https://layarkata.web.id',
     summary:
-      'Aplikasi web teleprompter untuk membantu sesi interview secara real-time. Sistem menangkap suara pertanyaan pewawancara, menyusun transkrip langsung, dan menampilkan draf poin jawaban yang natural di jendela mengambang yang bersih.',
+      'Aplikasi web asisten teleprompter interview real-time yang sudah berjalan di layarkata.web.id. LayarKata menangkap suara pertanyaan pewawancara, menyusun transkrip dan poin jawaban natural lewat streaming SSE, serta menyediakan mode Latihan Interview AI dan manajemen profil berbasis CV.',
     problemStatement:
-      'Saat wawancara teknis atau HR secara daring, membuka catatan panjang di dokumen terpisah sering memecah fokus mata dari kamera dan memperlambat alur bicara.',
+      'Saat wawancara daring berlangsung, membuka catatan panjang di dokumen terpisah sering memecah fokus mata dari kamera dan membuat penyampaian terdengar kaku.',
     highlights: [
-      'Transkripsi pertanyaan pewawancara secara real-time dengan latensi rendah.',
-      'Penyusunan poin jawaban ringkas agar penyampaian tetap natural dan tidak kaku seperti membaca skrip.',
-      'Jendela mengambang berkontras tinggi yang nyaman dibaca sekilas di dekat kamera.',
+      'Teleprompter real-time dengan streaming jawaban bertahap (SSE) dan mode Latihan Interview AI plus evaluasi akhir.',
+      'Profil karier dan ekstraksi CV yang disesuaikan dengan posisi yang dilamar (Basic, Go, dan Profesional).',
+      'Login Google dengan validasi token, rate limit, dan pencatatan kuota mingguan di server Node.js.',
     ],
     features: [
       {
-        title: 'Transkripsi Suara Real-Time',
+        title: 'Teleprompter Interview Real-Time',
         description:
-          'Menangkap audio pewawancara dan mengubah pertanyaan lisan menjadi teks terstruktur di layar secara bertahap.',
+          'Merekam audio pertanyaan pewawancara, mentranskripsikan ucapan, lalu mengalirkan draf poin jawaban natural di jendela baca yang ringkas.',
       },
       {
-        title: 'Draf Poin Jawaban Natural',
+        title: 'Latihan Interview AI & Evaluasi',
         description:
-          'Menampilkan inti jawaban dalam kalimat pendek dan terarah supaya tetap enak diucapkan dengan gaya bicara sendiri.',
+          'Simulasi tanya-jawab interaktif yang kini juga dibuka untuk paket Basic agar pengguna bisa berlatih sebelum wawancara asli.',
       },
       {
-        title: 'Jendela Mengambang Ringkas',
+        title: 'Profil & Ekstraksi CV',
         description:
-          'Panel baca dirancang hemat ruang dengan tipografi lega agar bisa diletakkan tepat di bawah webcam.',
+          'Menyimpan beberapa profil posisi kerja atau mengekstrak ringkasan CV sehingga saran jawaban nyambung dengan pengalaman pengguna.',
       },
       {
-        title: 'Repositori & Akses Privat',
+        title: 'Keamanan & Kuota Server-Side',
         description:
-          'Kode sumber LayarKata disimpan di repositori privat dan tidak dipublikasikan ke GitHub umum.',
+          'Pembatasan kuota mingguan, batas profil per paket, dan rate limit seluruhnya divalidasi di worker Node.js serta aturan Firestore.',
       },
     ],
     architectureSteps: [
       {
-        stage: '01 · Audio Input',
-        title: 'Tangkap Suara',
-        detail: 'Mengambil aliran audio mikrofon atau sistem lewat antarmuka browser.',
+        stage: '01 · Audio & Auth',
+        title: 'Login & Tangkap Suara',
+        detail: 'Sesi diverifikasi lewat Firebase Auth sebelum mikrofon menangkap pertanyaan.',
       },
       {
-        stage: '02 · Transkrip',
-        title: 'Deteksi Pertanyaan',
-        detail: 'Mengubah ucapan pewawancara menjadi teks bersih secara real-time.',
+        stage: '02 · Worker API',
+        title: 'Cek Kuota & Rate Limit',
+        detail: 'Worker Node.js memeriksa batas kuota mingguan dan profil di Firestore.',
       },
       {
-        stage: '03 · Sintesis',
-        title: 'Susun Poin Jawaban',
-        detail: 'Menghasilkan ringkasan jawaban natural sesuai konteks pertanyaan.',
+        stage: '03 · Streaming SSE',
+        title: 'Susun Jawaban Natural',
+        detail: 'Server mengalirkan poin jawaban sesuai konteks CV dan profil posisi.',
       },
       {
-        stage: '04 · Teleprompter',
-        title: 'Tampil Mengambang',
-        detail: 'Menampilkan teks siap baca di jendela ringkas dekat area kamera.',
+        stage: '04 · Stage UI',
+        title: 'Tampil di Teleprompter',
+        detail: 'Teks ditampilkan di panel baca kontras tinggi yang nyaman di layar 1280×800 ke atas.',
       },
     ],
     specs: [
-      { label: 'Status Proyek', value: 'Privat (Kode sumber tidak dipublikasikan)' },
-      { label: 'Antarmuka', value: 'React + TypeScript + Tailwind CSS' },
-      { label: 'Pemrosesan Audio', value: 'Web Audio API / Browser Media Stream' },
-      { label: 'Fokus Desain', value: 'Keterbacaan cepat dan jendela mengambang' },
+      { label: 'Alamat Live', value: 'https://layarkata.web.id' },
+      { label: 'Versi Aktif', value: 'v1.5.1 (07 Des 2026)' },
+      { label: 'Frontend', value: 'React 19 + TypeScript + Tailwind CSS' },
+      { label: 'Backend & Auth', value: 'Node.js Worker + Firebase Auth + Firestore' },
+      { label: 'Paket Layanan', value: 'Basic (gratis), Go, Profesional' },
+      { label: 'Status Kode Sumber', value: 'Repositori Privat (tidak dipublikasikan)' },
     ],
     installMethods: [
       {
-        id: 'private',
-        platform: 'Status Akses (Privat)',
-        command: '# LayarKata dikelola di repositori privat.\n# Tidak ada rilis publik atau tautan clone terbuka.',
-        fileSize: 'Aplikasi Web',
-        requirement: 'Browser modern dengan izin audio/mikrofon',
-        sha256: 'Tidak dipublikasikan untuk umum',
-        notes: 'Halaman ini mendokumentasikan konsep dan arsitektur LayarKata tanpa membuka repositori privatnya.',
+        id: 'web',
+        platform: 'Akses Web Langsung',
+        command: 'https://layarkata.web.id',
+        fileSize: 'Aplikasi Web (tanpa instalasi)',
+        requirement: 'Browser desktop modern + izin mikrofon + akun Google',
+        sha256: 'Berjalan di HTTPS dengan sertifikat SSL aktif',
+        notes: 'Cukup buka layarkata.web.id, masuk dengan akun Google, dan pilih profil atau mulai mode latihan.',
       },
     ],
     shortcuts: [
-      { keys: ['Mic', 'Toggle'], action: 'Mulai atau jeda penangkapan suara pertanyaan', group: 'Audio' },
-      { keys: ['Clear'], action: 'Bersihkan transkrip dan mulai sesi pertanyaan baru', group: 'Sesi' },
-      { keys: ['Float', 'Window'], action: 'Posisikan panel teleprompter di dekat kamera', group: 'Tampilan' },
+      { keys: ['Mic', 'Start'], action: 'Mulai atau hentikan pendengaran pertanyaan pewawancara', group: 'Audio' },
+      { keys: ['Latihan', 'AI'], action: 'Masuk ke simulasi interview dengan evaluasi akhir', group: 'Mode' },
+      { keys: ['Profil', 'CV'], action: 'Pilih profil posisi kerja atau unggah ringkasan CV', group: 'Persiapan' },
     ],
     releases: [
       {
-        version: 'Build Aktif',
-        date: 'Desember 2026',
-        summary: 'Penyempurnaan alur transkripsi real-time dan keterbacaan jendela mengambang.',
+        version: 'v1.5.1',
+        date: '07 Desember 2026',
+        summary: 'Pemindahan metering kuota ke server, pembukaan Latihan Interview AI untuk Basic, dan penyempurnaan tata letak.',
         changes: [
-          { type: 'Ditingkatkan', text: 'Penyusunan poin jawaban dibuat lebih ringkas agar mudah dipindai sekilas.' },
-          { type: 'Ditingkatkan', text: 'Kontras teks dan jarak baris disesuaikan untuk pembacaan cepat.' },
+          { type: 'Ditingkatkan', text: 'Metering kuota mingguan, batas profil, dan daftar presence dipindah penuh ke worker server.' },
+          { type: 'Ditambahkan', text: 'Fitur Latihan Interview AI dibuka untuk paket Basic dengan kuota pertanyaan mingguan terpisah.' },
+          { type: 'Ditingkatkan', text: 'Jarak vertikal dan padding panel audio dirapikan untuk layar 1280×800.' },
+        ],
+      },
+      {
+        version: 'v1.4.0',
+        date: '06 Desember 2026',
+        summary: 'Penguatan keamanan Firestore rules, fail-closed quota check, dan rate limit per IP/UID.',
+        changes: [
+          { type: 'Ditingkatkan', text: 'Penolakan otomatis (fail-closed) ketika data kuota akun tidak dapat dibaca.' },
+          { type: 'Ditambahkan', text: 'Rate limit sliding window untuk endpoint stream, latihan, ekstraksi CV, dan redeem.' },
         ],
       },
     ],
     faqs: [
       {
-        question: 'Kenapa tidak ada tombol unduh atau link GitHub untuk LayarKata?',
+        question: 'Di mana saya bisa mencoba LayarKata?',
         answer:
-          'Karena kode sumber dan konfigurasi LayarKata disimpan di repositori privat. Di situs ini saya hanya menampilkan ringkasan fungsi dan pratinjau antarmukanya.',
+          'LayarKata sudah aktif dan bisa langsung diakses melalui browser di https://layarkata.web.id menggunakan login Google.',
       },
       {
-        question: 'Apakah LayarKata menggantikan seluruh ucapan saat interview?',
+        question: 'Kenapa kode sumber LayarKata tidak ada di GitHub publik?',
         answer:
-          'Tidak. Tujuannya memberi pegangan struktur poin agar jawaban tetap runtut dan tidak blank saat ditanya mendadak, sementara penyampaiannya tetap dari Anda sendiri.',
+          'Karena LayarKata adalah layanan web aktif dengan autentikasi, kuota paket, dan integrasi API server-side sehingga repositorinya dijaga privat.',
+      },
+      {
+        question: 'Apakah paket gratis (Basic) bisa mencoba fitur latihan?',
+        answer:
+          'Ya, sejak rilis v1.5.1 mode Latihan Interview AI sudah dibuka untuk paket Basic dengan kuota pertanyaan mingguan tersendiri.',
       },
     ],
   },

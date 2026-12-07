@@ -222,8 +222,8 @@ export function SoftwarePreviewFrame({
       </div>
 
       <div className="flex items-center justify-between text-[11px] text-slate-600">
-        <span>Tata letak ringkas dekat kamera</span>
-        <span className="font-mono text-slate-700">Repositori Privat</span>
+        <span>Streaming SSE · Mode Latihan AI</span>
+        <span className="font-mono text-slate-700">layarkata.web.id · v1.5.1</span>
       </div>
     </div>
   );

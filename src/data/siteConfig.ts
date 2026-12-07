@@ -22,15 +22,6 @@ export interface CuratedRepo {
   featuredSlug?: 'aeroboost' | 'layarkata';
 }
 
-export interface OtherUtilityItem {
-  name: string;
-  tag: string;
-  description: string;
-  language: string;
-  size: string;
-  url: string;
-}
-
 export interface EngineeringNote {
   slug: string;
   title: string;
@@ -53,33 +44,33 @@ export const SITE_CONFIG = {
   domain: 'asdofficial.github.io',
   githubHandle: 'asdofficial',
   githubUrl: 'https://github.com/asdofficial',
-  issuesUrl: 'https://github.com/asdofficial/aeroboost/issues',
+  email: 'asdbusiness.official@gmail.com',
   location: 'Indonesia',
-  role: 'Windows Utilities & Web Tools',
-  heroKicker: 'ASD Official · Windows Utilities & Web Tools · GitHub Pages',
-  heroTitle: 'Utilitas Windows portabel dan alat bantu web yang ringan, aman, dan bisa dibalikkan.',
+  role: 'Build Utility and Web Tools',
+  heroKicker: 'ASD Official · Build Utility and Web Tools · GitHub Pages',
+  heroTitle: 'Utilitas Windows portabel dan aplikasi web yang ringan, jelas, dan siap dipakai.',
   heroLead:
-    'Kumpulan perangkat lunak yang saya kerjakan untuk pemakaian harian di Windows dan web, termasuk AeroBoost (optimizer game dan HUD FPS tanpa injeksi DLL) serta LayarKata (teleprompter interview real-time).',
+    'Halaman resmi untuk proyek yang aktif dirawat di ASD Official: AeroBoost untuk optimasi game dan telemetri FPS tanpa injeksi DLL di Windows, serta LayarKata sebagai asisten teleprompter interview real-time di web.',
   heroMetrics: [
+    {
+      value: '2',
+      label: 'Produk Aktif',
+      detail: 'AeroBoost untuk Windows dan LayarKata di web',
+    },
     {
       value: 'v2.3.1',
       label: 'AeroBoost Portable',
-      detail: 'Satu berkas .exe (17,92 MB), tanpa installer dan langsung jalan',
+      detail: 'Satu berkas .exe (17,92 MB) lengkap dengan hash SHA-256',
     },
     {
       value: '0 DLL',
       label: 'Tanpa Injeksi',
-      detail: 'Baca frame time langsung dari Windows ETW, aman untuk anti-cheat',
+      detail: 'Telemetri FPS Windows ETW, aman bersama anti-cheat',
     },
     {
-      value: '100%',
-      label: 'Bisa Dibalikkan',
-      detail: 'Power plan dan setelan TCP otomatis pulih saat aplikasi ditutup',
-    },
-    {
-      value: '~20 KB',
-      label: 'Ping Checker C#',
-      detail: 'Utilitas latensi server game dan deteksi ISP tanpa dependensi luar',
+      value: 'v1.5.1',
+      label: 'LayarKata Web',
+      detail: 'Live di layarkata.web.id dengan mode latihan AI',
     },
   ] satisfies HeroMetric[],
   principles: [
@@ -87,19 +78,19 @@ export const SITE_CONFIG = {
       index: '01.',
       title: 'Non-destruktif dan bisa dibalikkan',
       description:
-        'Setiap perubahan power plan, prioritas proses, atau parameter TCP dicadangkan lebih dulu sebelum diterapkan. Saat boost dimatikan atau aplikasi ditutup, setelan Windows kembali ke kondisi semula.',
+        'Setiap perubahan power plan, prioritas proses, atau parameter TCP di AeroBoost dicadangkan lebih dulu. Saat boost dimatikan atau aplikasi ditutup, setelan Windows kembali ke kondisi semula.',
     },
     {
       index: '02.',
-      title: 'Portabel tanpa installer rumit',
+      title: 'Ringan tanpa instalasi rumit',
       description:
-        'Alat bantu Windows dikemas agar langsung jalan dari satu folder atau satu berkas .exe. Tidak ada servis latar belakang yang tertinggal atau registry yang sulit dibersihkan.',
+        'AeroBoost dikemas menjadi satu berkas .exe portabel, sedangkan LayarKata berjalan langsung di browser tanpa perlu memasang ekstensi tambahan.',
     },
     {
       index: '03.',
-      title: 'Rilis terbuka dengan checksum SHA-256',
+      title: 'Rilis jelas dan terukur',
       description:
-        'Untuk proyek publik seperti AeroBoost, setiap rilis di GitHub Releases menyertakan berkas biner, manifest JSON, catatan versi, dan hash SHA-256 agar mudah diverifikasi sebelum dijalankan.',
+        'Untuk proyek publik di GitHub, setiap rilis menyertakan berkas biner, manifest JSON, catatan versi, dan checksum SHA-256 agar mudah diperiksa sebelum dijalankan.',
     },
   ] satisfies PrincipleItem[],
   stackMatrix: [
@@ -111,12 +102,12 @@ export const SITE_CONFIG = {
     {
       layer: 'Antarmuka Desktop & Web',
       tools: 'Edge WebView2 · React 19 · TypeScript · Tailwind CSS',
-      rationale: 'Memakai WebView2 bawaan Windows 11 sehingga ukuran paket tetap ringkas dan responsif.',
+      rationale: 'Memakai WebView2 bawaan Windows 11 untuk AeroBoost dan UI responsif untuk LayarKata.',
     },
     {
-      layer: 'Utilitas Sistem Ringan',
-      tools: 'C# (.NET Framework 4.0) · scrcpy · adb',
-      rationale: 'Membangun alat jaringan ~20 KB dan shell mirroring Android latensi rendah.',
+      layer: 'Backend & Data Web',
+      tools: 'Node.js Worker · Firebase Auth · Firestore · Streaming SSE',
+      rationale: 'Menangani login Google, batas kuota mingguan di server, dan streaming jawaban real-time LayarKata.',
     },
     {
       layer: 'Rilis & Verifikasi',
@@ -138,48 +129,17 @@ export const SITE_CONFIG = {
       featuredSlug: 'aeroboost',
     },
     {
-      name: 'game-ping-checker',
-      fullName: 'aizz-SolDev/game-ping-checker',
+      name: 'asdofficial.github.io',
+      fullName: 'asdofficial/asdofficial.github.io',
       description:
-        'Alat portabel ~20 KB untuk memantau ping server game (Genshin, Valorant, eFootball, ML, Roblox), IP publik, ISP, dan bandwidth.',
-      language: 'C#',
+        'Situs statis GitHub Pages untuk katalog rilis, dokumentasi arsitektur, dan catatan proyek ASD Official.',
+      language: 'TypeScript',
       stars: 0,
       license: 'Open Source',
-      updatedAt: '28 Nov 2026',
-      url: 'https://github.com/aizz-SolDev/game-ping-checker',
-    },
-    {
-      name: 'Phone_ASD',
-      fullName: 'aizz-SolDev/Phone_ASD',
-      description:
-        'Shell mirroring Android ke Windows dengan protokol kontrol biner scrcpy, dukungan USB/Wi-Fi, dan panel pengaturan 2 kolom.',
-      language: 'Python',
-      stars: 0,
-      license: 'Open Source',
-      updatedAt: '29 Nov 2026',
-      url: 'https://github.com/aizz-SolDev/Phone_ASD',
+      updatedAt: '08 Des 2026',
+      url: 'https://github.com/asdofficial/asdofficial.github.io',
     },
   ] satisfies CuratedRepo[],
-  otherUtilities: [
-    {
-      name: 'Ping Checker by Aizztea',
-      tag: 'v1.0.3 · C#',
-      description:
-        'Pemantau latensi paralel tiap 1 detik untuk server Genshin Asia, Valorant SG, eFootball, Mobile Legends, dan Roblox, lengkap dengan deteksi ISP otomatis.',
-      language: 'C# (.NET 4.0)',
-      size: '~20 KB',
-      url: 'https://github.com/aizz-SolDev/game-ping-checker',
-    },
-    {
-      name: 'SolDev Mirror (Phone_ASD)',
-      tag: 'Desktop Shell · Python',
-      description:
-        'Mirroring layar Android lewat USB dan Wi-Fi menggunakan scrcpy-server dengan input kontrol biner latensi rendah serta mode ringkas.',
-      language: 'Python + scrcpy',
-      size: 'Portabel',
-      url: 'https://github.com/aizz-SolDev/Phone_ASD',
-    },
-  ] satisfies OtherUtilityItem[],
   notes: [
     {
       slug: 'etw-tanpa-injeksi-dll',
@@ -214,20 +174,20 @@ export const SITE_CONFIG = {
         'Alat sistem yang baik selalu menyiapkan tombol kembali ke kondisi awal secara otomatis.',
     },
     {
-      slug: 'merancang-teleprompter-mengambang-layarkata',
-      title: 'Menyusun tampilan LayarKata agar nyaman dibaca saat interview video',
-      date: '04 Desember 2026',
+      slug: 'layarkata-v151-live-production',
+      title: 'Catatan rilis LayarKata v1.5.1 dan pengamanan kuota di server',
+      date: '07 Desember 2026',
       readTime: '3 menit baca',
-      topic: 'Antarmuka Web',
+      topic: 'Web & Backend',
       excerpt:
-        'Catatan desain di balik LayarKata untuk menjaga jendela teleprompter tetap ringkas, kontras, dan mudah dipindai sekilas.',
+        'Memindahkan pencatatan kuota mingguan dan batas profil dari klien ke server Node.js agar lebih aman sebelum dipakai publik di layarkata.web.id.',
       paragraphs: [
-        'Saat interview berlangsung, perhatian pengguna terbagi antara kamera, pertanyaan pewawancara, dan catatan poin jawaban. Teks yang terlalu panjang atau penuh dekorasi justru bikin mata bingung mencari baris.',
-        'LayarKata dirancang untuk mendengarkan audio pertanyaan secara real-time, mengubahnya menjadi teks, lalu menampilkan draf poin jawaban pendek di jendela mengambang yang ringkas.',
-        'Fokus utamanya ada pada ukuran huruf yang jelas, jarak antar baris yang lega, dan tata letak bersih supaya pengguna cukup melirik sekilas lalu berbicara dengan kata-katanya sendiri.',
+        'Pada versi awal LayarKata, sebagian pencatatan pemakaian masih mengandalkan pembaruan dari sisi klien. Saat bersiap dibuka untuk lebih banyak pengguna di layarkata.web.id, pola itu terlalu rawan dimanipulasi.',
+        'Di rilis v1.5.1, aturan Firestore diperketat agar klien hanya bisa membuat profil bawaan saat akun baru, sementara pembuatan profil tambahan, penghitungan user online, dan penambahan kuota mingguan dipindahkan ke worker Node.js di server.',
+        'Bersamaan dengan itu, fitur Latihan Interview AI juga dibuka untuk paket Basic dengan batas pertanyaan mingguan terpisah agar pengguna bisa mencoba alur wawancara sebelum sesi sungguhan.',
       ],
       takeaway:
-        'Untuk alat bantu real-time, kejelasan teks dan ketenangan tata letak jauh lebih penting daripada banyaknya tombol di layar.',
+        'Validasi kuota dan akses berbayar harus selalu dihitung di server, bukan di browser pengguna.',
     },
   ] satisfies EngineeringNote[],
 };
