@@ -44,20 +44,20 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
 
   return (
     <main>
-      {/* Clean Single-Column Hero */}
-      <section className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16">
-        <div className="max-w-3xl">
-          <p className="glass-pill inline-flex rounded-full px-3.5 py-1 font-mono text-[11px] font-medium text-slate-700">
+      {/* Centered Hero */}
+      <section className="mx-auto max-w-6xl px-5 pt-16 pb-10 sm:px-8 sm:pt-24 sm:pb-14">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="glass-pill inline-flex items-center rounded-full px-4 py-1.5 text-xs font-medium text-slate-700">
             {SITE_CONFIG.heroKicker}
           </p>
-          <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.12]">
+          <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.12]">
             {SITE_CONFIG.heroTitle}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
             {SITE_CONFIG.heroLead}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#perangkat-lunak"
               onClick={(event) => {
@@ -66,7 +66,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
                   .getElementById('perangkat-lunak')
                   ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-950 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#0284C7]"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-950 px-6 text-sm font-medium text-white shadow-xs transition-colors duration-200 hover:bg-[#0284C7]"
             >
               <span>Lihat Software</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -76,41 +76,26 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
               href={SITE_CONFIG.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="glass-pill inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
+              className="glass-pill inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-medium text-slate-800 transition-colors duration-200 hover:text-[#0284C7]"
             >
               <span>github.com/{SITE_CONFIG.githubHandle}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>
-
-        {/* Hero Metrics Strip */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SITE_CONFIG.heroMetrics.map((metric) => (
-            <div key={metric.label} className="glass-card rounded-2xl p-5">
-              <p className="font-mono text-2xl font-bold text-slate-950 tabular-nums">
-                {metric.value}
-              </p>
-              <p className="mt-1 text-xs font-semibold text-slate-800">{metric.label}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                {metric.detail}
-              </p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Software Showcase */}
       <section
         id="perangkat-lunak"
-        className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"
+        className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:px-8 sm:py-14"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs font-medium text-[#0284C7]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
               Aplikasi Utama
             </p>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
               Perangkat lunak yang aktif dirawat
             </h2>
           </div>
@@ -121,7 +106,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
                 key={tab.id}
                 type="button"
                 onClick={() => setSelectedCategory(tab.id)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-150 ${
                   selectedCategory === tab.id
                     ? 'bg-slate-950 text-white'
                     : 'glass-pill text-slate-700 hover:text-slate-950'
@@ -137,14 +122,14 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
           {visibleProjects.map((project) => (
             <article
               key={project.slug}
-              className="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6"
+              className="glass-card flex flex-col justify-between rounded-2xl p-5 transition-shadow duration-200 hover:shadow-lg sm:p-6"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="glass-pill rounded-full px-3 py-1 font-mono text-[11px] font-medium text-slate-700">
+                  <span className="glass-pill rounded-full px-3 py-1 text-xs font-medium text-slate-700">
                     {project.categoryLabel}
                   </span>
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-slate-600">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
                     <span>{project.version}</span>
                     <span>·</span>
                     <span className="inline-flex items-center gap-1">
@@ -198,25 +183,23 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="glass-pill inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
+                    className="glass-pill inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
                   >
                     <span>GitHub</span>
-                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ) : project.liveUrl ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="glass-pill inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
+                    className="glass-pill inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
                   >
                     <span>layarkata.web.id</span>
-                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ) : (
-                  <span className="font-mono text-[11px] text-slate-500">
-                    Repo privat
-                  </span>
+                  <span className="text-xs text-slate-500">Repo privat</span>
                 )}
               </div>
             </article>
@@ -227,10 +210,10 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
       {/* Principles */}
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium text-[#0284C7]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
             Cara Kerja
           </p>
-          <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
             Prinsip dasar setiap rilis
           </h2>
         </div>
@@ -238,8 +221,8 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {SITE_CONFIG.principles.map((item) => (
             <div key={item.index} className="glass-card rounded-2xl p-6">
-              <p className="font-mono text-xs font-medium text-[#0284C7]">{item.index}</p>
-              <h3 className="mt-2.5 font-display text-base font-semibold text-slate-950">
+              <p className="text-xs font-semibold text-[#0284C7] tabular-nums">{item.index}</p>
+              <h3 className="mt-2 font-display text-base font-semibold text-slate-950">
                 {item.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -256,10 +239,10 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
         className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"
       >
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium text-[#0284C7]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
             Teknologi
           </p>
-          <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
             Alat dan lapisan yang dipakai
           </h2>
         </div>
@@ -274,7 +257,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
                 <div className="font-display text-sm font-semibold text-slate-950 lg:col-span-3">
                   {row.layer}
                 </div>
-                <div className="font-mono text-xs text-[#0284C7] lg:col-span-4">
+                <div className="text-xs font-medium text-[#0284C7] lg:col-span-4">
                   {row.tools}
                 </div>
                 <div className="text-xs leading-relaxed text-slate-600 lg:col-span-5">
@@ -295,10 +278,10 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
         className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"
       >
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium text-[#0284C7]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
             Catatan Teknis
           </p>
-          <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
             Keputusan di balik proyek
           </h2>
         </div>
@@ -312,7 +295,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
               className="glass-card flex flex-col justify-between rounded-2xl p-6 text-left transition-transform duration-150 hover:-translate-y-0.5"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
+                <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
                   <span>{note.topic}</span>
                   <span>{note.readTime}</span>
                 </div>
@@ -339,10 +322,10 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
       >
         <div className="glass-card flex flex-col justify-between gap-6 rounded-2xl p-6 sm:p-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium text-[#0284C7]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
               Kontak
             </p>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-950">
               Hubungi ASD Official
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -364,7 +347,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="glass-pill inline-flex h-11 items-center gap-2 rounded-full px-4 font-mono text-xs text-slate-800 transition-colors hover:text-[#0284C7]"
+              className="glass-pill inline-flex h-11 items-center gap-2 rounded-full px-4 text-xs font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
             >
               <span>{SITE_CONFIG.email}</span>
               {emailCopied ? (
@@ -378,7 +361,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
               href={SITE_CONFIG.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="glass-pill inline-flex h-11 items-center gap-1.5 rounded-full px-4 font-mono text-xs text-slate-800 transition-colors hover:text-[#0284C7]"
+              className="glass-pill inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-xs font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
             >
               <span>GitHub</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -402,7 +385,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-xs font-medium text-[#0284C7]">
+                <p className="text-xs font-semibold text-[#0284C7]">
                   {activeNote.topic} · {activeNote.date}
                 </p>
                 <h3 className="mt-2 font-display text-xl font-bold text-slate-950 sm:text-2xl">
@@ -426,7 +409,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
             </div>
 
             <div className="mt-6 rounded-xl border border-sky-200/80 bg-sky-50/70 p-4 text-xs leading-relaxed text-slate-800">
-              <span className="font-mono font-semibold text-[#0284C7]">Inti: </span>
+              <span className="font-semibold text-[#0284C7]">Inti: </span>
               {activeNote.takeaway}
             </div>
           </article>

@@ -11,7 +11,7 @@ export function ArchitectureDiagram({ project }: ArchitectureDiagramProps) {
         <h3 className="font-display text-base font-semibold text-slate-950">
           Alur Data Internal: {project.name}
         </h3>
-        <span className="font-mono text-xs text-slate-600">
+        <span className="text-xs font-medium text-slate-600">
           {project.stackSummary}
         </span>
       </div>
@@ -21,7 +21,7 @@ export function ArchitectureDiagram({ project }: ArchitectureDiagramProps) {
           <div key={step.stage} className="relative flex flex-col">
             <div className="flex h-full flex-col justify-between rounded-xl border border-white/80 bg-white/55 p-4">
               <div>
-                <p className="font-mono text-[11px] font-bold text-[#0284C7] tabular-nums">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0284C7] tabular-nums">
                   {step.stage}
                 </p>
                 <h4 className="mt-2 font-display text-sm font-semibold text-slate-950">

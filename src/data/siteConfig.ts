@@ -33,12 +33,6 @@ export interface EngineeringNote {
   takeaway: string;
 }
 
-export interface HeroMetric {
-  value: string;
-  label: string;
-  detail: string;
-}
-
 export const SITE_CONFIG = {
   name: 'ASD Official',
   domain: 'asdofficial.github.io',
@@ -51,28 +45,6 @@ export const SITE_CONFIG = {
   heroTitle: 'Utilitas Windows portabel dan aplikasi web yang ringan, jelas, dan siap dipakai.',
   heroLead:
     'Halaman resmi untuk proyek yang aktif dirawat di ASD Official: AeroBoost untuk optimasi game dan telemetri FPS tanpa injeksi DLL di Windows, serta LayarKata sebagai asisten teleprompter interview real-time di web.',
-  heroMetrics: [
-    {
-      value: '2',
-      label: 'Produk Aktif',
-      detail: 'AeroBoost untuk Windows dan LayarKata di web',
-    },
-    {
-      value: 'v2.3.1',
-      label: 'AeroBoost Portable',
-      detail: 'Satu berkas .exe (17,92 MB) lengkap dengan hash SHA-256',
-    },
-    {
-      value: '0 DLL',
-      label: 'Tanpa Injeksi',
-      detail: 'Telemetri FPS Windows ETW, aman bersama anti-cheat',
-    },
-    {
-      value: 'v1.5.1',
-      label: 'LayarKata Web',
-      detail: 'Live di layarkata.web.id dengan mode latihan AI',
-    },
-  ] satisfies HeroMetric[],
   principles: [
     {
       index: '01.',

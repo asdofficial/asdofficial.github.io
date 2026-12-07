@@ -12,7 +12,7 @@ export function Footer({ onNavigateHome, onOpenSoftware }: FooterProps) {
     <footer className="border-t border-white/70 bg-white/40 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center">
         <div className="space-y-1.5">
-          <p className="font-mono text-sm font-bold text-slate-950">
+          <p className="font-display text-sm font-bold text-slate-950">
             {SITE_CONFIG.domain}
           </p>
           <p className="text-xs text-slate-600">

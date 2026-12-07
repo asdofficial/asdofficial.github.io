@@ -31,7 +31,7 @@ export function Navbar({ currentView, onNavigateHome }: NavbarProps) {
             event.preventDefault();
             handleLinkClick();
           }}
-          className="font-mono text-sm font-bold tracking-tight text-slate-950 transition-colors hover:text-[#0284C7] whitespace-nowrap shrink-0"
+          className="font-display text-sm font-bold tracking-tight text-slate-950 transition-colors hover:text-[#0284C7] whitespace-nowrap shrink-0"
         >
           {SITE_CONFIG.domain}
         </a>

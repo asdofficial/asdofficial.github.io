@@ -14,21 +14,21 @@ export function GithubRepoSection({ onOpenSoftware }: GithubRepoSectionProps) {
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium text-[#0284C7]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
             Repositori Publik
           </p>
-          <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
             Kode sumber terbuka di GitHub
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
             Daftar repositori publik milik{' '}
-            <span className="font-mono text-slate-900">asdofficial</span>. Proyek web
+            <span className="font-medium text-slate-900">asdofficial</span>. Proyek web
             LayarKata dikelola di repositori privat dan berjalan langsung di{' '}
             <a
               href="https://layarkata.web.id"
               target="_blank"
               rel="noreferrer"
-              className="font-mono text-[#0284C7] hover:underline"
+              className="font-medium text-[#0284C7] hover:underline"
             >
               layarkata.web.id
             </a>
@@ -40,7 +40,7 @@ export function GithubRepoSection({ onOpenSoftware }: GithubRepoSectionProps) {
           href={SITE_CONFIG.githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="glass-pill inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 font-mono text-xs font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
+          className="glass-pill inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-medium text-slate-800 transition-colors hover:text-[#0284C7]"
         >
           <span>Profil GitHub</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -59,7 +59,7 @@ export function GithubRepoSection({ onOpenSoftware }: GithubRepoSectionProps) {
                   href={repo.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-sm font-semibold text-slate-950 transition-colors hover:text-[#0284C7] break-all"
+                  className="font-display text-base font-semibold text-slate-950 transition-colors hover:text-[#0284C7] break-all"
                 >
                   {repo.fullName}
                 </a>
@@ -78,11 +78,11 @@ export function GithubRepoSection({ onOpenSoftware }: GithubRepoSectionProps) {
               </p>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3.5 font-mono text-[11px] text-slate-600">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3.5 text-xs text-slate-600">
               <div className="flex items-center gap-3">
-                <span>{repo.language}</span>
+                <span className="font-medium text-slate-800">{repo.language}</span>
                 <span className="inline-flex items-center gap-1 tabular-nums">
-                  <Star className="h-3 w-3 text-slate-500" aria-hidden="true" />
+                  <Star className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
                   {repo.stars}
                 </span>
                 <span>{repo.license}</span>
@@ -95,10 +95,10 @@ export function GithubRepoSection({ onOpenSoftware }: GithubRepoSectionProps) {
                     event.preventDefault();
                     onOpenSoftware(repo.featuredSlug!);
                   }}
-                  className="inline-flex items-center gap-1 font-sans text-xs font-medium text-[#0284C7] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#0284C7] hover:underline"
                 >
                   <span>Detail</span>
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               ) : (
                 <span className="text-slate-500">{repo.updatedAt}</span>
@@ -120,7 +120,7 @@ export function GithubRepoSection({ onOpenSoftware }: GithubRepoSectionProps) {
           href="https://layarkata.web.id"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-[#0284C7] hover:underline"
+          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0284C7] hover:underline"
         >
           <span>layarkata.web.id</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
