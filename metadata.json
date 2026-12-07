@@ -1,0 +1,6 @@
+{
+  "name": "Raka Pratama — Solo Developer & Open Source",
+  "description": "Situs github.io solo developer yang mendokumentasikan perangkat lunak open source secara mendalam, cepat, dan siap dikembangkan ulang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
