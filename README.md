@@ -1,20 +1,38 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# ASD Official Portal
 
-# Run and deploy your AI Studio app
+Source repository for [asdofficial.github.io](https://asdofficial.github.io/), the official website and software catalog for ASD Official.
 
-This contains everything you need to run your app locally.
+[![Deploy to GitHub Pages](https://github.com/asdofficial/asdofficial.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/asdofficial/asdofficial.github.io/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-71717a?style=flat-square)](LICENSE)
 
-View your app in AI Studio: https://ai.studio/apps/321d75c1-f1ad-428d-bf7c-8033e30d7517
+## Stack
 
-## Run Locally
+- React 19 and TypeScript
+- Vite 8 and Tailwind CSS v4
+- GitHub Pages deployment via `.github/workflows/deploy.yml`
 
-**Prerequisites:**  Node.js
+## Project structure
 
+- `src/data/siteConfig.ts`: site metadata, engineering notes, and curated repository entries
+- `src/data/projects.ts`: software product definitions and release metadata
+- `src/components/`: page views, navigation, architecture diagram, and preview frames
+- `src/utils/portfolioLogic.ts`: portfolio filtering and formatting helpers with unit tests
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Local development
+
+```bash
+git clone https://github.com/asdofficial/asdofficial.github.io.git
+cd asdofficial.github.io
+npm install
+npm run dev
+```
+
+## Verification
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) for contribution and reporting details. Licensed under the [MIT License](LICENSE).
