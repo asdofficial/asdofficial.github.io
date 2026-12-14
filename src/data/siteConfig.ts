@@ -19,7 +19,7 @@ export interface CuratedRepo {
   license: string;
   updatedAt: string;
   url: string;
-  featuredSlug?: 'aeroboost' | 'layarkata';
+  featuredSlug?: 'aeroboost' | 'aerodisk' | 'aerocast' | 'layarkata';
 }
 
 export interface EngineeringNote {
@@ -44,50 +44,62 @@ export const SITE_CONFIG = {
   heroKicker: 'ASD Official · Build Utility and Web Tools · GitHub Pages',
   heroTitle: 'Utilitas Windows portabel dan aplikasi web yang ringan, jelas, dan siap dipakai.',
   heroLead:
-    'Halaman resmi untuk proyek yang aktif dirawat di ASD Official: AeroBoost untuk optimasi game dan telemetri FPS tanpa injeksi DLL di Windows, serta LayarKata sebagai asisten teleprompter interview real-time di web.',
+    'Halaman resmi untuk proyek yang aktif dirawat di ASD Official: AeroBoost, AeroDisk, dan AeroCast untuk kebutuhan sistem Windows, serta LayarKata sebagai asisten teleprompter interview real-time di web.',
   principles: [
     {
       index: '01.',
       title: 'Non-destruktif dan bisa dibalikkan',
       description:
-        'Setiap perubahan power plan, prioritas proses, atau parameter TCP di AeroBoost dicadangkan lebih dulu. Saat boost dimatikan atau aplikasi ditutup, setelan Windows kembali ke kondisi semula.',
+        'Setiap perubahan power plan, parameter TCP, atau rencana pembersihan file divalidasi dan dicadangkan lebih dulu. Setelan Windows otomatis pulih atau masuk Recycle Bin secara aman.',
     },
     {
       index: '02.',
       title: 'Ringan tanpa instalasi rumit',
       description:
-        'AeroBoost dikemas menjadi satu berkas .exe portabel, sedangkan LayarKata berjalan langsung di browser tanpa perlu memasang ekstensi tambahan.',
+        'AeroBoost dan AeroDisk dikemas menjadi satu berkas .exe portabel, AeroCast berjalan tanpa aplikasi client di HP, dan LayarKata langsung aktif di browser.',
     },
     {
       index: '03.',
       title: 'Rilis jelas dan terukur',
       description:
-        'Untuk proyek publik di GitHub, setiap rilis menyertakan berkas biner, manifest JSON, catatan versi, dan checksum SHA-256 agar mudah diperiksa sebelum dijalankan.',
+        'Setiap rilis publik di GitHub menyertakan berkas biner, manifest product.json, catatan versi, dan checksum SHA-256 agar mudah diperiksa sebelum dijalankan.',
     },
   ] satisfies PrincipleItem[],
   stackMatrix: [
     {
-      layer: 'Telemetri & API Windows',
-      tools: 'Python · Windows ETW (DXGI / DxgKrnl) · Win32 API',
-      rationale: 'Membaca frame time dan status proses langsung dari kernel tanpa menempelkan DLL ke game.',
+      layer: 'Sistem & Pemindai Native',
+      tools: 'Rust · Tauri 2 · Python · Windows ETW · Win32 API',
+      rationale: 'Menangani deep scan NTFS berkecepatan tinggi di AeroDisk dan pembacaan FPS tanpa injeksi DLL di AeroBoost.',
+    },
+    {
+      layer: 'Streaming & Host Desktop',
+      tools: 'FastAPI · WebSocket · WASAPI · pywebview (DWM Acrylic)',
+      rationale: 'Mengalirkan tampilan layar DPI-aware, audio sistem, dan input sentuh dari Windows ke browser di AeroCast.',
     },
     {
       layer: 'Antarmuka Desktop & Web',
       tools: 'Edge WebView2 · React 19 · TypeScript · Tailwind CSS',
-      rationale: 'Memakai WebView2 bawaan Windows 11 untuk AeroBoost dan UI responsif untuk LayarKata.',
+      rationale: 'Memakai WebView2 bawaan Windows 11 untuk aplikasi desktop dan UI responsif untuk LayarKata serta portal ini.',
     },
     {
-      layer: 'Backend & Data Web',
-      tools: 'Node.js Worker · Firebase Auth · Firestore · Streaming SSE',
-      rationale: 'Menangani login Google, batas kuota mingguan di server, dan streaming jawaban real-time LayarKata.',
-    },
-    {
-      layer: 'Rilis & Verifikasi',
-      tools: 'GitHub Releases · product.json · SHA-256 · GitHub Pages',
-      rationale: 'Distribusi biner langsung dengan manifest versi dan verifikasi integritas berkas.',
+      layer: 'Backend Web & Rilis',
+      tools: 'Node.js Worker · Firebase · GitHub Releases · product.json · SHA-256',
+      rationale: 'Menjalankan autentikasi serta kuota server-side LayarKata dan mendistribusikan biner publik lengkap dengan checksum.',
     },
   ] satisfies StackRow[],
   curatedRepos: [
+    {
+      name: 'aerodisk',
+      fullName: 'asdofficial/aerodisk',
+      description:
+        'Penganalisis penyimpanan Windows lokal-pertama dan manajer pembersihan aman berbasis Tauri 2, Rust, dan React.',
+      language: 'TypeScript',
+      stars: 0,
+      license: 'MIT',
+      updatedAt: '14 Des 2026',
+      url: 'https://github.com/asdofficial/aerodisk',
+      featuredSlug: 'aerodisk',
+    },
     {
       name: 'aeroboost',
       fullName: 'asdofficial/aeroboost',
@@ -101,14 +113,26 @@ export const SITE_CONFIG = {
       featuredSlug: 'aeroboost',
     },
     {
+      name: 'aerocast',
+      fullName: 'asdofficial/aerocast',
+      description:
+        'Mirroring dan kontrol layar Windows jarak jauh langsung dari browser lewat QR code tanpa aplikasi client.',
+      language: 'Python',
+      stars: 0,
+      license: 'MIT',
+      updatedAt: '13 Des 2026',
+      url: 'https://github.com/asdofficial/aerocast',
+      featuredSlug: 'aerocast',
+    },
+    {
       name: 'asdofficial.github.io',
       fullName: 'asdofficial/asdofficial.github.io',
       description:
-        'Situs statis GitHub Pages untuk katalog rilis, dokumentasi arsitektur, dan catatan proyek ASD Official.',
+        'Portal resmi GitHub Pages untuk katalog rilis, dokumentasi arsitektur, dan catatan proyek ASD Official.',
       language: 'TypeScript',
       stars: 0,
-      license: 'Open Source',
-      updatedAt: '08 Des 2026',
+      license: 'MIT',
+      updatedAt: '14 Des 2026',
       url: 'https://github.com/asdofficial/asdofficial.github.io',
     },
   ] satisfies CuratedRepo[],
@@ -118,7 +142,7 @@ export const SITE_CONFIG = {
       title: 'Membaca FPS lewat Windows ETW supaya tidak bentrok dengan anti-cheat',
       date: '07 Desember 2026',
       readTime: '3 menit baca',
-      topic: 'Windows Telemetry',
+      topic: 'AeroBoost · Windows ETW',
       excerpt:
         'Kenapa AeroBoost memilih Event Tracing for Windows (DXGI dan DxgKrnl) ketimbang menyuntikkan overlay DLL ke proses game.',
       paragraphs: [
@@ -130,27 +154,43 @@ export const SITE_CONFIG = {
         'Jika targetnya aman dipakai di banyak game sekaligus, membaca sinyal dari tingkat OS jauh lebih tenang daripada menyentuh proses game secara langsung.',
     },
     {
-      slug: 'tweak-windows-yang-bisa-dibalikkan',
-      title: 'Merancang tweak Windows yang otomatis pulih saat aplikasi ditutup',
-      date: '05 Desember 2026',
+      slug: 'aerodisk-deep-scan-rust',
+      title: 'Menghindari salah hitung ukuran disk dan hidrasi cloud di AeroDisk',
+      date: '14 Desember 2026',
       readTime: '3 menit baca',
-      topic: 'Sistem Windows',
+      topic: 'AeroDisk · Rust & NTFS',
       excerpt:
-        'Masalah utama alat optimizer biasanya meninggalkan setelan acak-acakan setelah dipakai. Di AeroBoost semua nilai awal dicatat dulu.',
+        'Cara scanner Rust di AeroDisk menangani long-path Windows, hard-link NTFS, dan file cloud placeholder tanpa mengunduh ulang.',
       paragraphs: [
-        'Banyak skrip optimizer di internet langsung mengubah registry atau power plan tanpa menyimpan nilai sebelumnya. Kalau terasa lebih patah-patah atau boros daya, pengguna bingung mengembalikannya.',
-        'AeroBoost mengambil snapshot power plan aktif dan parameter jaringan sebelum tombol boost dinyalakan. Ketika mode boost dimatikan atau program ditutup, snapshot tersebut ditulis balik.',
-        'Dengan pola ini, pengguna bisa menguji efek perubahan pada game tertentu lalu langsung kembali ke setelan harian tanpa perlu restart atau edit registry manual.',
+        'Pemindai folder sederhana sering terjebak saat bertemu path Windows lebih dari 260 karakter, symlink berulang (reparse-point), atau file OneDrive yang sebenarnya belum diunduh ke disk.',
+        'Di AeroDisk, mesin pemindai Rust memakai prefix \\\\?\\ untuk long-path, melacak reparse-point agar tidak berputar tanpa henti, dan membaca ukuran terkompresi lewat GetCompressedFileSizeW tanpa memicu hidrasi file cloud.',
+        'Untuk pembersihan, setiap rencana eksekusi diberi checksum SHA-256 dan divalidasi ulang tepat sebelum memindahkan berkas ke Recycle Bin.',
       ],
       takeaway:
-        'Alat sistem yang baik selalu menyiapkan tombol kembali ke kondisi awal secara otomatis.',
+        'Alat pembersih disk yang aman harus jujur membaca struktur NTFS dulu sebelum berani menyentuh satu berkas pun.',
+    },
+    {
+      slug: 'aerocast-remote-tanpa-client',
+      title: 'Mengalirkan layar dan audio Windows ke browser tanpa aplikasi client',
+      date: '13 Desember 2026',
+      readTime: '3 menit baca',
+      topic: 'AeroCast · FastAPI & WASAPI',
+      excerpt:
+        'Pendekatan AeroCast menggabungkan pywebview DWM Acrylic di Windows dengan web client single-file di browser HP.',
+      paragraphs: [
+        'Kebanyakan aplikasi remote desktop menuntut pengguna memasang aplikasi khusus di HP dan PC sekaligus. Untuk pemakaian cepat di rumah atau saat berpindah perangkat, langkah itu terasa terlalu panjang.',
+        'AeroCast membungkus server FastAPI dan WebSocket di sisi Windows untuk menangkap layar secara DPI-aware serta mengalirkan audio sistem lewat WASAPI loopback langsung ke browser client.',
+        'Pengguna cukup memindai QR code dan memasukkan PIN untuk langsung melihat layar serta mengirim input sentuh, mouse, atau keyboard.',
+      ],
+      takeaway:
+        'Memakai browser yang sudah ada di setiap perangkat memangkas hambatan pemasangan tanpa mengorbankan kontrol dasar.',
     },
     {
       slug: 'layarkata-v151-live-production',
       title: 'Catatan rilis LayarKata v1.5.1 dan pengamanan kuota di server',
       date: '07 Desember 2026',
       readTime: '3 menit baca',
-      topic: 'Web & Backend',
+      topic: 'LayarKata · Web & Backend',
       excerpt:
         'Memindahkan pencatatan kuota mingguan dan batas profil dari klien ke server Node.js agar lebih aman sebelum dipakai publik di layarkata.web.id.',
       paragraphs: [

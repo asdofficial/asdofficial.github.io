@@ -218,7 +218,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {SITE_CONFIG.principles.map((item) => (
             <div key={item.index} className="glass-card rounded-2xl p-6">
               <p className="text-xs font-semibold text-[#0284C7] tabular-nums">{item.index}</p>
@@ -286,7 +286,7 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {SITE_CONFIG.notes.map((note) => (
             <button
               key={note.slug}

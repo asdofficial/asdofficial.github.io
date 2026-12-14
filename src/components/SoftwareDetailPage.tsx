@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { SOFTWARE_PROJECTS, type SoftwareProject } from '../data/projects';
+import { useProductManifest } from '../hooks/useProductManifest';
 import { buildSoftwareHash, filterShortcuts } from '../utils/portfolioLogic';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { SoftwarePreviewFrame } from './SoftwarePreviewFrame';
@@ -34,10 +35,11 @@ const SECTION_LINKS = [
 ] as const;
 
 export function SoftwareDetailPage({
-  project,
+  project: rawProject,
   onNavigateHome,
   onOpenSoftware,
 }: SoftwareDetailPageProps) {
+  const project = useProductManifest(rawProject);
   const [selectedInstallId, setSelectedInstallId] = useState<string>(
     project.installMethods[0]?.id ?? 'exe',
   );
@@ -74,7 +76,7 @@ export function SoftwareDetailPage({
     project.installMethods[0];
 
   const filteredShortcuts = filterShortcuts(project.shortcuts, shortcutQuery);
-  const siblingProject = SOFTWARE_PROJECTS.find((item) => item.slug !== project.slug);
+  const otherProjects = SOFTWARE_PROJECTS.filter((item) => item.slug !== project.slug);
 
   const handleCopyCommand = () => {
     if (!activeInstall) return;
@@ -105,7 +107,7 @@ export function SoftwareDetailPage({
           <span>Kembali ke beranda</span>
         </button>
 
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-600">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
           <span className="glass-pill rounded-full px-3 py-1">{project.categoryLabel}</span>
           <span className="glass-pill rounded-full px-3 py-1">{project.version}</span>
           <span className="glass-pill rounded-full px-3 py-1">{project.visibilityLabel}</span>
@@ -115,7 +117,7 @@ export function SoftwareDetailPage({
       {/* Hero Split */}
       <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
-          <p className="font-mono text-xs font-bold text-[#0284C7]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
             {project.stackSummary}
           </p>
           <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
@@ -175,7 +177,7 @@ export function SoftwareDetailPage({
             {project.platforms.map((platform) => (
               <span
                 key={platform}
-                className="glass-pill rounded-full px-3 py-1 font-mono text-[11px] text-slate-700"
+                className="glass-pill rounded-full px-3 py-1 text-xs font-medium text-slate-700"
               >
                 {platform}
               </span>
@@ -187,7 +189,7 @@ export function SoftwareDetailPage({
           <div className="glass-card rounded-2xl p-3">
             <SoftwarePreviewFrame slug={project.slug} interactive size="detail" />
             <div className="mt-2.5 flex items-center justify-between px-1">
-              <span className="font-mono text-[11px] text-slate-600">
+              <span className="text-xs text-slate-600">
                 Pratinjau interaktif {project.name}
               </span>
               <button
@@ -253,7 +255,7 @@ export function SoftwareDetailPage({
                 className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
               >
                 <dt className="text-xs font-medium text-slate-500">{spec.label}</dt>
-                <dd className="font-mono text-xs text-slate-900 sm:text-right">
+                <dd className="text-xs font-medium text-slate-900 sm:text-right">
                   {spec.value}
                 </dd>
               </div>
@@ -304,7 +306,7 @@ export function SoftwareDetailPage({
                   setSelectedInstallId(method.id);
                   setCopiedCommand(false);
                 }}
-                className={`rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   activeInstall?.id === method.id
                     ? 'bg-slate-950 text-white'
                     : 'glass-pill text-slate-700 hover:text-slate-950'
@@ -343,11 +345,11 @@ export function SoftwareDetailPage({
               <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
                 <div className="rounded-xl border border-white/80 bg-white/55 p-3.5">
                   <p className="font-medium text-slate-500">Ukuran / Bentuk</p>
-                  <p className="mt-1 font-mono text-slate-900">{activeInstall.fileSize}</p>
+                  <p className="mt-1 font-medium text-slate-900">{activeInstall.fileSize}</p>
                 </div>
                 <div className="rounded-xl border border-white/80 bg-white/55 p-3.5">
                   <p className="font-medium text-slate-500">Kebutuhan</p>
-                  <p className="mt-1 font-mono text-slate-900">{activeInstall.requirement}</p>
+                  <p className="mt-1 font-medium text-slate-900">{activeInstall.requirement}</p>
                 </div>
                 <div className="rounded-xl border border-white/80 bg-white/55 p-3.5">
                   <p className="font-medium text-slate-500">SHA-256</p>
@@ -400,7 +402,7 @@ export function SoftwareDetailPage({
                   className="flex flex-col justify-between gap-2 px-5 py-3.5 sm:flex-row sm:items-center"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="rounded-md bg-slate-900/5 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600">
+                    <span className="rounded-md bg-slate-900/5 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                       {item.group}
                     </span>
                     <span className="text-sm text-slate-800">{item.action}</span>
@@ -444,10 +446,10 @@ export function SoftwareDetailPage({
                 >
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-sm font-bold text-slate-950">
+                      <span className="text-sm font-bold text-slate-950">
                         {release.version}
                       </span>
-                      <span className="font-mono text-xs text-slate-500">
+                      <span className="text-xs text-slate-500">
                         {release.date}
                       </span>
                     </div>
@@ -469,7 +471,7 @@ export function SoftwareDetailPage({
                           key={change.text}
                           className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700"
                         >
-                          <span className="mt-0.5 rounded bg-slate-950/5 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800">
+                          <span className="mt-0.5 rounded bg-slate-950/5 px-1.5 py-0.5 text-[10px] font-semibold text-slate-800">
                             {change.type}
                           </span>
                           <span>{change.text}</span>
@@ -523,27 +525,42 @@ export function SoftwareDetailPage({
         </div>
       </section>
 
-      {/* Sibling Switch */}
-      {siblingProject && (
-        <section className="glass-card mt-14 flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
-          <div>
-            <p className="font-mono text-xs text-slate-500">Proyek Lainnya</p>
-            <h3 className="mt-1 font-display text-lg font-semibold text-slate-950">
-              {siblingProject.name} ({siblingProject.version})
-            </h3>
-            <p className="mt-1 text-xs text-slate-600">{siblingProject.tagline}</p>
+      {/* Other Projects */}
+      {otherProjects.length > 0 && (
+        <section className="mt-14">
+          <h2 className="font-display text-xl font-semibold tracking-tight text-slate-950">
+            Proyek Lainnya
+          </h2>
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {otherProjects.map((item) => (
+              <a
+                key={item.slug}
+                href={buildSoftwareHash(item.slug)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onOpenSoftware(item.slug);
+                }}
+                className="glass-card flex flex-col justify-between rounded-2xl p-5 transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                    <span>{item.categoryLabel}</span>
+                    <span>{item.version}</span>
+                  </div>
+                  <h3 className="mt-2 font-display text-base font-semibold text-slate-950">
+                    {item.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {item.tagline}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7]">
+                  <span>Lihat detail</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
           </div>
-          <a
-            href={buildSoftwareHash(siblingProject.slug)}
-            onClick={(event) => {
-              event.preventDefault();
-              onOpenSoftware(siblingProject.slug);
-            }}
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-slate-950 px-5 text-xs font-medium text-white transition-colors hover:bg-[#0284C7]"
-          >
-            <span>Lihat {siblingProject.name}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
         </section>
       )}
 
@@ -561,7 +578,7 @@ export function SoftwareDetailPage({
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-slate-950">
+              <span className="text-xs font-bold text-slate-950">
                 {project.name} · {project.version}
               </span>
               <button

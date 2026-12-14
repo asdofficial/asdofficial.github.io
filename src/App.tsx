@@ -35,7 +35,7 @@ export default function App() {
       const activeProject = getProjectBySlug(route.slug);
       document.title = activeProject
         ? `${activeProject.name} (${activeProject.version}) · ${SITE_CONFIG.name}`
-        : `${SITE_CONFIG.name} · Windows Utilities & Web Tools`;
+        : `${SITE_CONFIG.name} · ${SITE_CONFIG.role}`;
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -46,7 +46,7 @@ export default function App() {
       return;
     }
 
-    document.title = `${SITE_CONFIG.name} · Windows Utilities & Web Tools`;
+    document.title = `${SITE_CONFIG.name} · ${SITE_CONFIG.role}`;
     if (route.section) {
       window.requestAnimationFrame(() => {
         const element = document.getElementById(route.section!);
@@ -100,7 +100,7 @@ export default function App() {
       {route.view === 'not-found' && (
         <main className="mx-auto max-w-3xl px-5 py-24 sm:px-8">
           <div className="glass-card rounded-2xl p-8 sm:p-10">
-            <p className="font-mono text-xs font-bold text-[#0284C7]">404</p>
+            <p className="text-xs font-semibold text-[#0284C7]">404</p>
             <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-slate-950">
               Halaman tidak ditemukan
             </h1>
