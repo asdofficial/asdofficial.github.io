@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
@@ -14,11 +15,22 @@
     color: #0b1220;
   }
 
+  html.dark {
+    background-color: #070b14;
+    color: #f1f5f9;
+  }
+
   body {
     position: relative;
     min-height: 100vh;
     background-color: #ecf1f7;
     color: #0b1220;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: #070b14;
+    color: #f1f5f9;
   }
 
   body::before {
@@ -32,6 +44,14 @@
       radial-gradient(50% 48% at 88% 14%, rgba(167, 243, 208, 0.45) 0%, rgba(167, 243, 208, 0) 70%),
       radial-gradient(58% 55% at 72% 84%, rgba(221, 214, 254, 0.42) 0%, rgba(221, 214, 254, 0) 72%),
       radial-gradient(45% 45% at 18% 82%, rgba(224, 242, 254, 0.5) 0%, rgba(224, 242, 254, 0) 70%);
+  }
+
+  html.dark body::before {
+    background:
+      radial-gradient(60% 50% at 12% 8%, rgba(14, 165, 233, 0.16) 0%, rgba(14, 165, 233, 0) 70%),
+      radial-gradient(50% 48% at 88% 12%, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0) 70%),
+      radial-gradient(55% 55% at 72% 84%, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0) 72%),
+      radial-gradient(45% 45% at 18% 82%, rgba(2, 132, 199, 0.10) 0%, rgba(2, 132, 199, 0) 70%);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -93,6 +113,14 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
+html.dark .glass-card {
+  background: rgba(15, 23, 42, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
 .glass-nav {
   background: rgba(244, 248, 252, 0.74);
   backdrop-filter: blur(24px) saturate(180%);
@@ -100,11 +128,21 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.75);
 }
 
+html.dark .glass-nav {
+  background: rgba(7, 11, 20, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 .glass-pill {
   background: rgba(255, 255, 255, 0.56);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.82);
+}
+
+html.dark .glass-pill {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.13);
 }
 
 .glass-dark {

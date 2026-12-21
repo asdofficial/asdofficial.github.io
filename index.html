@@ -18,6 +18,19 @@
     <meta property="og:url" content="https://asdofficial.github.io/" />
     <meta property="og:image" content="https://asdofficial.github.io/images/aeroboost-dashboard.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('asd-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+          var savedLang = localStorage.getItem('asd-lang');
+          if (savedLang === 'en' || savedLang === 'id') {
+            document.documentElement.lang = savedLang;
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,7 +38,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#ECF1F7] text-[#0B1220] antialiased selection:bg-[#0284C7]/15 selection:text-[#0284C7]">
+  <body class="bg-[#ECF1F7] text-[#0B1220] antialiased selection:bg-[#0284C7]/15 selection:text-[#0284C7] dark:bg-[#070B14] dark:text-slate-100 dark:selection:bg-sky-400/20 dark:selection:text-sky-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

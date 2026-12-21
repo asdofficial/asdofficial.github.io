@@ -9,7 +9,6 @@ const HOME_SECTIONS = new Set([
   'perangkat-lunak',
   'teknologi',
   'repositori',
-  'catatan',
   'kontak',
 ]);
 

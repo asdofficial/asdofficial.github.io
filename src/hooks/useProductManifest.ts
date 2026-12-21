@@ -72,10 +72,10 @@ function applyManifest(project: SoftwareProject, manifest: LiveManifest): Softwa
       : undefined;
 
   const nextSpecs = project.specs.map((spec) => {
-    if (spec.label === 'Versi Rilis') {
+    if (spec.label === 'Versi Rilis' || spec.label === 'Release Version') {
       return { ...spec, value: `${nextVersion} (${manifest.releaseDate ?? project.releaseDate})` };
     }
-    if (spec.label === 'Ukuran Biner' && nextSize && nextFilename) {
+    if ((spec.label === 'Ukuran Biner' || spec.label === 'Binary Size') && nextSize && nextFilename) {
       return { ...spec, value: `${nextSize} (${nextFilename})` };
     }
     return spec;

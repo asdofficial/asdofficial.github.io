@@ -4,8 +4,10 @@ import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { Navbar } from './components/Navbar';
 import { SoftwareDetailPage } from './components/SoftwareDetailPage';
+import { PreferencesProvider, usePreferences } from './context/PreferencesContext';
+import { UI_STRINGS } from './data/i18n';
 import { getProjectBySlug, SOFTWARE_PROJECTS } from './data/projects';
-import { SITE_CONFIG } from './data/siteConfig';
+import { getSiteConfig } from './data/siteConfig';
 import {
   buildHomeHash,
   buildSoftwareHash,
@@ -15,7 +17,11 @@ import {
 
 const VALID_SLUGS = SOFTWARE_PROJECTS.map((project) => project.slug);
 
-export default function App() {
+function AppContent() {
+  const { lang } = usePreferences();
+  const siteConfig = getSiteConfig(lang);
+  const t = UI_STRINGS[lang];
+
   const [route, setRoute] = useState<AppRoute>(() =>
     parseRoute(window.location.hash, VALID_SLUGS),
   );
@@ -32,21 +38,21 @@ export default function App() {
 
   useEffect(() => {
     if (route.view === 'software') {
-      const activeProject = getProjectBySlug(route.slug);
+      const activeProject = getProjectBySlug(route.slug, lang);
       document.title = activeProject
-        ? `${activeProject.name} (${activeProject.version}) · ${SITE_CONFIG.name}`
-        : `${SITE_CONFIG.name} · ${SITE_CONFIG.role}`;
+        ? `${activeProject.name} (${activeProject.version}) · ${siteConfig.name}`
+        : `${siteConfig.name} · ${siteConfig.role}`;
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
     if (route.view === 'not-found') {
-      document.title = `Halaman tidak ditemukan · ${SITE_CONFIG.name}`;
+      document.title = `${t.notFound.title} · ${siteConfig.name}`;
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
-    document.title = `${SITE_CONFIG.name} · ${SITE_CONFIG.role}`;
+    document.title = `${siteConfig.name} · ${siteConfig.role}`;
     if (route.section) {
       window.requestAnimationFrame(() => {
         const element = document.getElementById(route.section!);
@@ -55,7 +61,7 @@ export default function App() {
         }
       });
     }
-  }, [route]);
+  }, [route, lang, siteConfig.name, siteConfig.role, t.notFound.title]);
 
   const navigateHome = useCallback((section?: string) => {
     const nextHash = buildHomeHash(section);
@@ -81,10 +87,10 @@ export default function App() {
   }, []);
 
   const activeSoftware =
-    route.view === 'software' ? getProjectBySlug(route.slug) : undefined;
+    route.view === 'software' ? getProjectBySlug(route.slug, lang) : undefined;
 
   return (
-    <div className="min-h-screen text-[#0B1220]">
+    <div className="min-h-screen text-[#0B1220] dark:text-slate-100">
       <Navbar currentView={route.view} onNavigateHome={navigateHome} />
 
       {route.view === 'home' && <HomePage onOpenSoftware={openSoftware} />}
@@ -100,21 +106,22 @@ export default function App() {
       {route.view === 'not-found' && (
         <main className="mx-auto max-w-3xl px-5 py-24 sm:px-8">
           <div className="glass-card rounded-2xl p-8 sm:p-10">
-            <p className="text-xs font-semibold text-[#0284C7]">404</p>
-            <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-slate-950">
-              Halaman tidak ditemukan
+            <p className="text-xs font-semibold text-[#0284C7] dark:text-sky-400">404</p>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
+              {t.notFound.title}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Alamat <span className="font-mono text-slate-900">#{route.rawPath}</span> tidak
-              cocok dengan halaman software atau bagian mana pun di {SITE_CONFIG.domain}.
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {t.notFound.bodyPrefix}{' '}
+              <span className="font-mono text-slate-900 dark:text-white">#{route.rawPath}</span>{' '}
+              {t.notFound.bodySuffix} {siteConfig.domain}.
             </p>
             <button
               type="button"
               onClick={() => navigateHome()}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0284C7]"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0284C7] dark:bg-white dark:text-slate-950 dark:hover:bg-sky-400"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Kembali ke beranda
+              {t.notFound.backHome}
             </button>
           </div>
         </main>
@@ -122,5 +129,13 @@ export default function App() {
 
       <Footer onNavigateHome={navigateHome} onOpenSoftware={openSoftware} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <PreferencesProvider>
+      <AppContent />
+    </PreferencesProvider>
   );
 }
