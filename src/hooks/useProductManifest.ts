@@ -19,11 +19,39 @@ function normalizeVersion(raw: string): string {
   return trimmed.startsWith('v') ? trimmed : `v${trimmed}`;
 }
 
+function parseSemver(raw: string): number[] | null {
+  const cleaned = raw.trim().replace(/^v/i, '');
+  const parts = cleaned.split('.').map((part) => Number.parseInt(part, 10));
+  if (parts.length === 0 || parts.some((n) => Number.isNaN(n))) {
+    return null;
+  }
+  return parts;
+}
+
+function isNewerVersion(candidate: string, current: string): boolean {
+  const a = parseSemver(candidate);
+  const b = parseSemver(current);
+  if (!a || !b) return false;
+  const maxLen = Math.max(a.length, b.length);
+  for (let i = 0; i < maxLen; i += 1) {
+    const left = a[i] ?? 0;
+    const right = b[i] ?? 0;
+    if (left !== right) {
+      return left > right;
+    }
+  }
+  return false;
+}
+
 function applyManifest(project: SoftwareProject, manifest: LiveManifest): SoftwareProject {
-  const nextVersion =
-    typeof manifest.version === 'string' && manifest.version.trim()
-      ? normalizeVersion(manifest.version)
-      : project.version;
+  if (typeof manifest.version !== 'string' || !manifest.version.trim()) {
+    return project;
+  }
+
+  const nextVersion = normalizeVersion(manifest.version);
+  if (!isNewerVersion(nextVersion, project.version)) {
+    return project;
+  }
 
   const dl = manifest.download;
   const nextDownloadUrl =

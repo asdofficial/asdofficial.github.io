@@ -11,7 +11,7 @@ import {
 
 const VALID_SLUGS = SOFTWARE_PROJECTS.map((project) => project.slug);
 
-test('parseRoute resolves root, section anchors, all 4 software slugs, and 404s', () => {
+test('parseRoute resolves root, section anchors, all 6 software slugs, and 404s', () => {
   assert.deepEqual(parseRoute('', VALID_SLUGS), { view: 'home' });
   assert.deepEqual(parseRoute('#/', VALID_SLUGS), { view: 'home' });
   assert.deepEqual(parseRoute('#perangkat-lunak', VALID_SLUGS), {
@@ -38,6 +38,14 @@ test('parseRoute resolves root, section anchors, all 4 software slugs, and 404s'
     view: 'software',
     slug: 'aerocast',
   });
+  assert.deepEqual(parseRoute('#/software/aerocam', VALID_SLUGS), {
+    view: 'software',
+    slug: 'aerocam',
+  });
+  assert.deepEqual(parseRoute('#/software/aeronote', VALID_SLUGS), {
+    view: 'software',
+    slug: 'aeronote',
+  });
   assert.deepEqual(parseRoute('#/software/layarkata/', VALID_SLUGS), {
     view: 'software',
     slug: 'layarkata',
@@ -49,20 +57,24 @@ test('parseRoute resolves root, section anchors, all 4 software slugs, and 404s'
 });
 
 test('hash builders generate deterministic github.io-safe hash URLs', () => {
-  assert.equal(buildSoftwareHash('aeroboost'), '#/software/aeroboost');
-  assert.equal(buildSoftwareHash('aerodisk'), '#/software/aerodisk');
+  assert.equal(buildSoftwareHash('aerocam'), '#/software/aerocam');
+  assert.equal(buildSoftwareHash('aeronote'), '#/software/aeronote');
   assert.equal(buildHomeHash(), '#/');
   assert.equal(buildHomeHash('repositori'), '#repositori');
 });
 
 test('filterProjects narrows software catalog cleanly by category', () => {
-  assert.equal(filterProjects(SOFTWARE_PROJECTS, 'all').length, 4);
+  assert.equal(filterProjects(SOFTWARE_PROJECTS, 'all').length, 6);
   const windows = filterProjects(SOFTWARE_PROJECTS, 'windows');
-  assert.equal(windows.length, 3);
+  assert.equal(windows.length, 4);
   assert.deepEqual(
     windows.map((p) => p.slug),
-    ['aeroboost', 'aerodisk', 'aerocast'],
+    ['aeroboost', 'aerodisk', 'aerocast', 'aerocam'],
   );
+
+  const mobile = filterProjects(SOFTWARE_PROJECTS, 'mobile');
+  assert.equal(mobile.length, 1);
+  assert.equal(mobile[0].slug, 'aeronote');
 
   const web = filterProjects(SOFTWARE_PROJECTS, 'web');
   assert.equal(web.length, 1);

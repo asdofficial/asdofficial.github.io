@@ -13,6 +13,7 @@ interface HomePageProps {
 const CATEGORY_TABS: { id: 'all' | ProjectCategory; label: string }[] = [
   { id: 'all', label: 'Semua' },
   { id: 'windows', label: 'Windows' },
+  { id: 'mobile', label: 'Mobile' },
   { id: 'web', label: 'Web App' },
 ];
 

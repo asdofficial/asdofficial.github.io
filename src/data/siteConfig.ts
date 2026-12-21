@@ -19,7 +19,7 @@ export interface CuratedRepo {
   license: string;
   updatedAt: string;
   url: string;
-  featuredSlug?: 'aeroboost' | 'aerodisk' | 'aerocast' | 'layarkata';
+  featuredSlug?: 'aeroboost' | 'aerodisk' | 'aerocast' | 'aerocam' | 'aeronote' | 'layarkata';
 }
 
 export interface EngineeringNote {
@@ -42,63 +42,99 @@ export const SITE_CONFIG = {
   location: 'Indonesia',
   role: 'Build Utility and Web Tools',
   heroKicker: 'ASD Official · Build Utility and Web Tools · GitHub Pages',
-  heroTitle: 'Utilitas Windows portabel dan aplikasi web yang ringan, jelas, dan siap dipakai.',
+  heroTitle: 'Utilitas Windows portabel, aplikasi mobile, dan alat web yang ringan dan jelas.',
   heroLead:
-    'Halaman resmi untuk proyek yang aktif dirawat di ASD Official: AeroBoost, AeroDisk, dan AeroCast untuk kebutuhan sistem Windows, serta LayarKata sebagai asisten teleprompter interview real-time di web.',
+    'Halaman resmi untuk proyek yang aktif dirawat di ASD Official: AeroBoost, AeroDisk, AeroCast, dan Aerocam untuk Windows, AeroNote untuk iOS dan Android, serta LayarKata di web.',
   principles: [
     {
       index: '01.',
       title: 'Non-destruktif dan bisa dibalikkan',
       description:
-        'Setiap perubahan power plan, parameter TCP, atau rencana pembersihan file divalidasi dan dicadangkan lebih dulu. Setelan Windows otomatis pulih atau masuk Recycle Bin secara aman.',
+        'Setiap perubahan power plan, tweak optimizer, atau rencana pembersihan file dicadangkan dan divalidasi lebih dulu. Setelan Windows otomatis pulih atau masuk Recycle Bin secara aman.',
     },
     {
       index: '02.',
       title: 'Ringan tanpa instalasi rumit',
       description:
-        'AeroBoost dan AeroDisk dikemas menjadi satu berkas .exe portabel, AeroCast berjalan tanpa aplikasi client di HP, dan LayarKata langsung aktif di browser.',
+        'AeroBoost dan AeroDisk tersedia sebagai berkas .exe portabel, AeroCast berjalan tanpa aplikasi client di HP, Aerocam langsung terhubung lewat QR code, dan LayarKata aktif di browser.',
     },
     {
       index: '03.',
       title: 'Rilis jelas dan terukur',
       description:
-        'Setiap rilis publik di GitHub menyertakan berkas biner, manifest product.json, catatan versi, dan checksum SHA-256 agar mudah diperiksa sebelum dijalankan.',
+        'Setiap rilis publik di GitHub menyertakan berkas biner, catatan versi, dan checksum SHA-256 agar mudah diperiksa sebelum dijalankan.',
     },
   ] satisfies PrincipleItem[],
   stackMatrix: [
     {
       layer: 'Sistem & Pemindai Native',
       tools: 'Rust · Tauri 2 · Python · Windows ETW · Win32 API',
-      rationale: 'Menangani deep scan NTFS berkecepatan tinggi di AeroDisk dan pembacaan FPS tanpa injeksi DLL di AeroBoost.',
+      rationale: 'Menangani deep scan NTFS, Security Guard, dan perbaikan sistem di AeroDisk serta telemetri FPS tanpa injeksi DLL di AeroBoost.',
     },
     {
-      layer: 'Streaming & Host Desktop',
-      tools: 'FastAPI · WebSocket · WASAPI · pywebview (DWM Acrylic)',
-      rationale: 'Mengalirkan tampilan layar DPI-aware, audio sistem, dan input sentuh dari Windows ke browser di AeroCast.',
+      layer: 'Streaming, Kamera & Host',
+      tools: 'FastAPI · DXGI (dxcam) · WebRTC P2P · AerocamVcam.dll · WASAPI',
+      rationale: 'Mengalirkan layar 81+ FPS dan audio sistem di AeroCast serta kamera/mikrofon HP 4K tanpa watermark di Aerocam.',
     },
     {
-      layer: 'Antarmuka Desktop & Web',
-      tools: 'Edge WebView2 · React 19 · TypeScript · Tailwind CSS',
-      rationale: 'Memakai WebView2 bawaan Windows 11 untuk aplikasi desktop dan UI responsif untuk LayarKata serta portal ini.',
+      layer: 'Aplikasi Mobile & Desktop UI',
+      tools: 'React Native · Expo · expo-audio · Edge WebView2 · React 19 · TypeScript',
+      rationale: 'Menjalankan perekam latar belakang iOS/Android di AeroNote dan antarmuka responsif di seluruh aplikasi desktop serta web.',
     },
     {
-      layer: 'Backend Web & Rilis',
-      tools: 'Node.js Worker · Firebase · GitHub Releases · product.json · SHA-256',
-      rationale: 'Menjalankan autentikasi serta kuota server-side LayarKata dan mendistribusikan biner publik lengkap dengan checksum.',
+      layer: 'Backend Web, AI & Rilis',
+      tools: 'Node.js Worker · Firebase · Gemini / Groq AI · GitHub Releases · SHA-256',
+      rationale: 'Menangani transkripsi AI, kuota server-side LayarKata, serta distribusi biner publik lengkap dengan verifikasi checksum.',
     },
   ] satisfies StackRow[],
   curatedRepos: [
     {
-      name: 'aerodisk',
-      fullName: 'asdofficial/aerodisk',
+      name: 'aerocam',
+      fullName: 'asdofficial/aerocam',
       description:
-        'Penganalisis penyimpanan Windows lokal-pertama dan manajer pembersihan aman berbasis Tauri 2, Rust, dan React.',
+        'Webcam dan mikrofon nirkabel ringan tanpa watermark untuk Windows 11 lewat QR code WebRTC P2P LAN.',
       language: 'TypeScript',
       stars: 0,
       license: 'MIT',
-      updatedAt: '14 Des 2026',
+      updatedAt: '21 Des 2026',
+      url: 'https://github.com/asdofficial/aerocam',
+      featuredSlug: 'aerocam',
+    },
+    {
+      name: 'aerodisk',
+      fullName: 'asdofficial/aerodisk',
+      description:
+        'Penganalisis penyimpanan Windows, Security Guard offline, optimizer aman, dan diagnostik crash berbasis Tauri 2 dan Rust.',
+      language: 'Rust',
+      stars: 0,
+      license: 'MIT',
+      updatedAt: '20 Des 2026',
       url: 'https://github.com/asdofficial/aerodisk',
       featuredSlug: 'aerodisk',
+    },
+    {
+      name: 'AeroNote',
+      fullName: 'asdofficial/AeroNote',
+      description:
+        'Perekam suara latar belakang iOS dan Android dengan transkripsi serta ringkasan otomatis lewat Gemini atau Groq AI.',
+      language: 'TypeScript',
+      stars: 0,
+      license: 'MIT',
+      updatedAt: '20 Des 2026',
+      url: 'https://github.com/asdofficial/AeroNote',
+      featuredSlug: 'aeronote',
+    },
+    {
+      name: 'aerocast',
+      fullName: 'asdofficial/aerocast',
+      description:
+        'Mirroring dan kontrol layar Windows jarak jauh langsung dari browser dengan streaming DXGI GPU dan audio WASAPI.',
+      language: 'Python',
+      stars: 0,
+      license: 'MIT',
+      updatedAt: '17 Des 2026',
+      url: 'https://github.com/asdofficial/aerocast',
+      featuredSlug: 'aerocast',
     },
     {
       name: 'aeroboost',
@@ -113,18 +149,6 @@ export const SITE_CONFIG = {
       featuredSlug: 'aeroboost',
     },
     {
-      name: 'aerocast',
-      fullName: 'asdofficial/aerocast',
-      description:
-        'Mirroring dan kontrol layar Windows jarak jauh langsung dari browser lewat QR code tanpa aplikasi client.',
-      language: 'Python',
-      stars: 0,
-      license: 'MIT',
-      updatedAt: '13 Des 2026',
-      url: 'https://github.com/asdofficial/aerocast',
-      featuredSlug: 'aerocast',
-    },
-    {
       name: 'asdofficial.github.io',
       fullName: 'asdofficial/asdofficial.github.io',
       description:
@@ -132,7 +156,7 @@ export const SITE_CONFIG = {
       language: 'TypeScript',
       stars: 0,
       license: 'MIT',
-      updatedAt: '14 Des 2026',
+      updatedAt: '21 Des 2026',
       url: 'https://github.com/asdofficial/asdofficial.github.io',
     },
   ] satisfies CuratedRepo[],
@@ -154,36 +178,36 @@ export const SITE_CONFIG = {
         'Jika targetnya aman dipakai di banyak game sekaligus, membaca sinyal dari tingkat OS jauh lebih tenang daripada menyentuh proses game secara langsung.',
     },
     {
-      slug: 'aerodisk-deep-scan-rust',
-      title: 'Menghindari salah hitung ukuran disk dan hidrasi cloud di AeroDisk',
-      date: '14 Desember 2026',
+      slug: 'aerodisk-v110-security-repair',
+      title: 'Memperluas AeroDisk v1.1.0 dengan Security Guard dan diagnostik crash',
+      date: '20 Desember 2026',
       readTime: '3 menit baca',
-      topic: 'AeroDisk · Rust & NTFS',
+      topic: 'AeroDisk · Rust & Win32',
       excerpt:
-        'Cara scanner Rust di AeroDisk menangani long-path Windows, hard-link NTFS, dan file cloud placeholder tanpa mengunduh ulang.',
+        'Menambahkan audit proses offline, 8 optimasi Windows dengan cadangan SQLite, dan pembaca Event Log 30 hari di dalam satu binary portabel.',
       paragraphs: [
-        'Pemindai folder sederhana sering terjebak saat bertemu path Windows lebih dari 260 karakter, symlink berulang (reparse-point), atau file OneDrive yang sebenarnya belum diunduh ke disk.',
-        'Di AeroDisk, mesin pemindai Rust memakai prefix \\\\?\\ untuk long-path, melacak reparse-point agar tidak berputar tanpa henti, dan membaca ukuran terkompresi lewat GetCompressedFileSizeW tanpa memicu hidrasi file cloud.',
-        'Untuk pembersihan, setiap rencana eksekusi diberi checksum SHA-256 dan divalidasi ulang tepat sebelum memindahkan berkas ke Recycle Bin.',
+        'Setelah mesin pemindai NTFS dan Safe Cleanup stabil di v1.0, masalah berikutnya yang paling sering muncul di Windows adalah proses latar belakang mencurigakan dan error crash yang sulit dibaca tanpa alat tambahan.',
+        'AeroDisk v1.1.0 menambahkan modul Security Guard read-only untuk memeriksa persistensi startup, LOLBin, dan hash SHA-256 proses aktif, berdampingan dengan pemicu scan on-demand Windows Defender.',
+        'Di sisi perawatan, 8 optimasi Windows yang tersedia selalu dicadangkan ke SQLite (tweak_backups) dan diberi pagar keamanan perangkat, misalnya memblokir SvcHostSplitThresholdInKB pada RAM di bawah 8 GB.',
       ],
       takeaway:
-        'Alat pembersih disk yang aman harus jujur membaca struktur NTFS dulu sebelum berani menyentuh satu berkas pun.',
+        'Alat perawatan Windows sebaiknya selalu tahu kapan harus menolak perubahan demi menjaga stabilitas perangkat pengguna.',
     },
     {
-      slug: 'aerocast-remote-tanpa-client',
-      title: 'Mengalirkan layar dan audio Windows ke browser tanpa aplikasi client',
-      date: '13 Desember 2026',
+      slug: 'aerocam-webrtc-vcam',
+      title: 'Menghubungkan kamera HP ke OBS dan Meet lewat WebRTC P2P tanpa watermark',
+      date: '21 Desember 2026',
       readTime: '3 menit baca',
-      topic: 'AeroCast · FastAPI & WASAPI',
+      topic: 'Aerocam · WebRTC & VCam',
       excerpt:
-        'Pendekatan AeroCast menggabungkan pywebview DWM Acrylic di Windows dengan web client single-file di browser HP.',
+        'Cara Aerocam memotong ketergantungan pada aplikasi pendamping di HP dan mengatasi DLL virtual camera yang terkunci saat upgrade.',
       paragraphs: [
-        'Kebanyakan aplikasi remote desktop menuntut pengguna memasang aplikasi khusus di HP dan PC sekaligus. Untuk pemakaian cepat di rumah atau saat berpindah perangkat, langkah itu terasa terlalu panjang.',
-        'AeroCast membungkus server FastAPI dan WebSocket di sisi Windows untuk menangkap layar secara DPI-aware serta mengalirkan audio sistem lewat WASAPI loopback langsung ke browser client.',
-        'Pengguna cukup memindai QR code dan memasukkan PIN untuk langsung melihat layar serta mengirim input sentuh, mouse, atau keyboard.',
+        'Banyak aplikasi webcam nirkabel membatasi resolusi atau menempelkan watermark di versi gratis, serta mengharuskan pengguna memasang aplikasi di HP.',
+        'Aerocam memakai WebRTC P2P langsung di jaringan lokal lewat browser Safari atau Chrome, lalu meneruskan video ke AerocamVcam.dll sehingga langsung terbaca di Zoom, Google Meet, Discord, dan OBS.',
+        'Pada rilis v1.0.3, installer juga diperbaiki agar otomatis menggeser berkas AerocamVcam.dll yang sedang dipakai browser atau OBS dan menjadwalkan pembersihan saat restart.',
       ],
       takeaway:
-        'Memakai browser yang sudah ada di setiap perangkat memangkas hambatan pemasangan tanpa mengorbankan kontrol dasar.',
+        'Upgrade yang mulus di Windows perlu memperhitungkan DLL yang masih ditahan oleh aplikasi lain.',
     },
     {
       slug: 'layarkata-v151-live-production',
