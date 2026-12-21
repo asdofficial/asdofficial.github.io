@@ -41,7 +41,7 @@ const SHARED = {
   email: 'asdbusiness.official@gmail.com',
   location: 'Indonesia',
   role: 'Build Utility and Web Tools',
-  heroKicker: 'ASD Official · Windows, HP & Web',
+  heroKicker: 'ASD Official · Open Source Project',
 };
 
 const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
@@ -49,7 +49,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
     ...SHARED,
     heroTitle: 'Aplikasi ringan untuk Windows, HP, dan web.',
     heroLead:
-      'Kumpulan alat yang saya buat untuk kebutuhan harian: bantu main game lebih mulus, rapikan penyimpanan, pakai HP jadi webcam, rekam rapat, dan latihan interview.',
+      'Dibuat untuk membantu kebutuhan dan kegunaan sehari-hari, dari PC Windows, HP, sampai browser.',
     principles: [
       {
         index: '01.',
@@ -142,7 +142,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
     ...SHARED,
     heroTitle: 'Simple, lightweight apps for Windows, phones, and the web.',
     heroLead:
-      'A collection of everyday tools I build and maintain: smoother gaming, cleaner storage, using your phone as a webcam, recording meetings, and practicing interviews.',
+      'Built to help with everyday needs and daily tasks across Windows, your phone, and the browser.',
     principles: [
       {
         index: '01.',

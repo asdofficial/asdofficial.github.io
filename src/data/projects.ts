@@ -409,14 +409,14 @@ const PROJECTS_ID: SoftwareProject[] = [
     categoryLabel: 'Windows',
     visibilityLabel: 'Publik · MIT',
     isPrivate: false,
-    version: 'v1.0.3',
+    version: 'v1.0.5',
     releaseDate: '21 Desember 2026',
     license: 'MIT',
     platforms: ['Windows 10 / 11', 'iPhone Safari / Android Chrome'],
     stackSummary: 'Hubungkan kamera HP lewat scan QR',
     repoUrl: 'https://github.com/asdofficial/aerocam',
-    downloadUrl: 'https://github.com/asdofficial/aerocam/releases/latest/download/Aerocam_1.0.3_x64-setup.exe',
-    downloadFilename: 'Aerocam_1.0.3_x64-setup.exe',
+    downloadUrl: 'https://github.com/asdofficial/aerocam/releases/latest/download/Aerocam_1.0.5_x64-setup.exe',
+    downloadFilename: 'Aerocam_1.0.5_x64-setup.exe',
     summary:
       'Gunakan kamera iPhone (Safari) atau Android (Chrome) sebagai webcam dan mikrofon di PC Windows lewat scan QR. Kualitasnya jernih sampai 4K 60fps tanpa watermark, dan langsung terbaca di Zoom, Google Meet, Discord, serta OBS.',
     problemStatement:
@@ -439,8 +439,8 @@ const PROJECTS_ID: SoftwareProject[] = [
       { stage: '04 · Meeting', title: 'Pilih di Aplikasi', detail: 'Pilih Aerocam Virtual Camera di Zoom, Meet, Discord, atau OBS.' },
     ],
     specs: [
-      { label: 'Versi Terbaru', value: 'v1.0.3 (21 Des 2026)' },
-      { label: 'Ukuran Installer', value: '5,70 MB (Aerocam_1.0.3_x64-setup.exe)' },
+      { label: 'Versi Terbaru', value: 'v1.0.5 (21 Des 2026)' },
+      { label: 'Ukuran Installer', value: '5,72 MB (Aerocam_1.0.5_x64-setup.exe)' },
       { label: 'Kualitas Video', value: '720p / 1080p / 4K · 30/60fps (tanpa watermark)' },
       { label: 'Dukungan HP', value: 'Safari (iPhone) & Chrome (Android)' },
       { label: 'Aplikasi Meeting', value: 'Zoom, Google Meet, Discord, OBS' },
@@ -450,20 +450,20 @@ const PROJECTS_ID: SoftwareProject[] = [
       {
         id: 'exe',
         platform: 'Installer Windows (.exe)',
-        command: 'Get-FileHash .\\Aerocam_1.0.3_x64-setup.exe -Algorithm SHA256',
-        fileSize: '5,70 MB (Aerocam_1.0.3_x64-setup.exe)',
+        command: 'Get-FileHash .\\Aerocam_1.0.5_x64-setup.exe -Algorithm SHA256',
+        fileSize: '5,72 MB (Aerocam_1.0.5_x64-setup.exe)',
         requirement: 'Windows 10 / 11 64-bit',
-        sha256: '1a07a431535d8a831d3ff208327abd5ccdb584eac5f4ebda1413b6677f0af5f6',
+        sha256: 'b8af30b1f262ebdd361902dda7a4e20036a840bea2fccd3b6e1f83510ac8287c',
         notes: 'Setelah terpasang, klik Install pada bagian Aerocam Virtual Camera sekali saja.',
       },
       {
         id: 'powershell',
         platform: 'Unduh via PowerShell',
         command:
-          'Invoke-WebRequest -Uri "https://github.com/asdofficial/aerocam/releases/latest/download/Aerocam_1.0.3_x64-setup.exe" -OutFile "Aerocam_1.0.3_x64-setup.exe"\nGet-FileHash .\\Aerocam_1.0.3_x64-setup.exe -Algorithm SHA256',
-        fileSize: '5,70 MB (unduh langsung)',
+          'Invoke-WebRequest -Uri "https://github.com/asdofficial/aerocam/releases/latest/download/Aerocam_1.0.5_x64-setup.exe" -OutFile "Aerocam_1.0.5_x64-setup.exe"\nGet-FileHash .\\Aerocam_1.0.5_x64-setup.exe -Algorithm SHA256',
+        fileSize: '5,72 MB (unduh langsung)',
         requirement: 'Windows PowerShell',
-        sha256: '1a07a431535d8a831d3ff208327abd5ccdb584eac5f4ebda1413b6677f0af5f6',
+        sha256: 'b8af30b1f262ebdd361902dda7a4e20036a840bea2fccd3b6e1f83510ac8287c',
         notes: 'Aman diperbarui meski aplikasi browser atau OBS masih aktif.',
       },
       {
@@ -485,16 +485,19 @@ const PROJECTS_ID: SoftwareProject[] = [
     ],
     releases: [
       {
+        version: 'v1.0.5',
+        date: '21 Desember 2026',
+        summary: 'Perbaikan koneksi iPhone kabel dan Wi-Fi yang sempat putus-nyambung.',
+        changes: [
+          { type: 'Diperbaiki', text: 'Koneksi iPhone kabel (USB) dan Wi-Fi kini lebih stabil tanpa loop reconnect.' },
+          { type: 'Ditambahkan', text: 'Izin firewall Windows otomatis supaya HP lebih mudah tersambung.' },
+        ],
+      },
+      {
         version: 'v1.0.3',
         date: '21 Desember 2026',
         summary: 'Perbaikan proses update saat kamera masih dipakai browser atau OBS.',
         changes: [{ type: 'Diperbaiki', text: 'Update kini berjalan lancar tanpa pesan error file sedang dipakai.' }],
-      },
-      {
-        version: 'v1.0.2',
-        date: '21 Desember 2026',
-        summary: 'Tambah cek versi baru otomatis dan tombol update satu klik.',
-        changes: [{ type: 'Ditambahkan', text: 'Pengecekan pembaruan otomatis dan tombol update di semua gaya tampilan.' }],
       },
     ],
     faqs: [
@@ -902,8 +905,8 @@ const PROJECTS_EN: SoftwareProject[] = [
       { stage: '04 · Meeting', title: 'Pick in Your App', detail: 'Choose Aerocam Virtual Camera in Zoom, Meet, Discord, or OBS.' },
     ],
     specs: [
-      { label: 'Latest Version', value: 'v1.0.3 (Dec 21, 2026)' },
-      { label: 'Installer Size', value: '5.70 MB (Aerocam_1.0.3_x64-setup.exe)' },
+      { label: 'Latest Version', value: 'v1.0.5 (Dec 21, 2026)' },
+      { label: 'Installer Size', value: '5.72 MB (Aerocam_1.0.5_x64-setup.exe)' },
       { label: 'Video Quality', value: '720p / 1080p / 4K · 30/60fps (no watermark)' },
       { label: 'Phone Support', value: 'Safari (iPhone) & Chrome (Android)' },
       { label: 'Meeting Apps', value: 'Zoom, Google Meet, Discord, OBS' },
@@ -918,16 +921,19 @@ const PROJECTS_EN: SoftwareProject[] = [
     ],
     releases: [
       {
+        version: 'v1.0.5',
+        date: 'Dec 21, 2026',
+        summary: 'Fixed wired iPhone and Wi-Fi reconnect loops.',
+        changes: [
+          { type: 'Fixed', text: 'Wired iPhone (USB) and Wi-Fi connections now stay stable without reconnect loops.' },
+          { type: 'Added', text: 'Automatic Windows Firewall rule so phones connect reliably.' },
+        ],
+      },
+      {
         version: 'v1.0.3',
         date: 'Dec 21, 2026',
         summary: 'Smoother updates even while a browser or OBS is using the camera.',
         changes: [{ type: 'Fixed', text: 'Upgrades cleanly without file-in-use errors.' }],
-      },
-      {
-        version: 'v1.0.2',
-        date: 'Dec 21, 2026',
-        summary: 'Added automatic update checks and one-click updating.',
-        changes: [{ type: 'Added', text: 'Checks for new versions on startup across all 5 layouts.' }],
       },
     ],
     faqs: [

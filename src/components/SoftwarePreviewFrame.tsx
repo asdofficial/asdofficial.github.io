@@ -8,8 +8,6 @@ import {
   MonitorSmartphone,
   ShieldCheck,
   Sparkles,
-  Volume2,
-  Wifi,
 } from 'lucide-react';
 import { usePreferences } from '../context/PreferencesContext';
 import type { ProjectSlug } from '../data/projects';
@@ -27,8 +25,8 @@ export function SoftwarePreviewFrame({
 }: SoftwarePreviewFrameProps) {
   const { lang } = usePreferences();
   const isEn = lang === 'en';
-  const [viewIndex, setViewIndex] = useState(0);
-  const [castRouteIndex, setCastRouteIndex] = useState(0);
+  const [boostIndex, setBoostIndex] = useState(0);
+  const [diskIndex, setDiskIndex] = useState(0);
   const [camPresetIndex, setCamPresetIndex] = useState(0);
   const [noteViewIndex, setNoteViewIndex] = useState(0);
 
@@ -38,28 +36,12 @@ export function SoftwarePreviewFrame({
   if (slug === 'aeroboost') {
     const views = [
       {
-        id: 'dashboard',
-        label: 'Dashboard',
-        image: '/images/aeroboost-dashboard.jpg',
+        id: 'app',
+        label: isEn ? 'App Window' : 'Tampilan Asli',
+        image: '/images/aeroboost-real.png',
         caption: isEn
-          ? 'Main view: boost toggle, live FPS, GPU, and RAM.'
-          : 'Layar utama: tombol boost, FPS, GPU, dan RAM.',
-      },
-      {
-        id: 'performance',
-        label: 'Performance',
-        image: '/images/aeroboost-performance.jpg',
-        caption: isEn
-          ? 'Smoothness graph and live FPS during gameplay.'
-          : 'Grafik kelancaran game dan FPS saat bermain.',
-      },
-      {
-        id: 'minimal',
-        label: 'Minimal',
-        image: '/images/aeroboost-minimal.jpg',
-        caption: isEn
-          ? 'Compact view for quick checks on screen.'
-          : 'Tampilan ringkas untuk pantauan cepat di layar.',
+          ? 'Live screenshot of AeroBoost v2.3.1 on Windows.'
+          : 'Screenshot asli AeroBoost v2.3.1 di Windows.',
       },
       {
         id: 'ingame',
@@ -70,7 +52,7 @@ export function SoftwarePreviewFrame({
           : 'Aman dipakai di game online tanpa menyentuh file game.',
       },
     ];
-    const activeView = views[viewIndex];
+    const activeView = views[boostIndex];
 
     return (
       <div className="flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0C111C] text-slate-100 shadow-sm">
@@ -86,9 +68,9 @@ export function SoftwarePreviewFrame({
                 key={view.id}
                 type="button"
                 disabled={!interactive}
-                onClick={() => setViewIndex(idx)}
+                onClick={() => setBoostIndex(idx)}
                 className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 ${
-                  idx === viewIndex
+                  idx === boostIndex
                     ? 'bg-emerald-500 text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
@@ -99,12 +81,12 @@ export function SoftwarePreviewFrame({
           </div>
         </div>
 
-        <div className={`relative w-full overflow-hidden bg-[#080B12] ${aspectClass}`}>
+        <div className={`relative w-full overflow-hidden bg-[#111318] ${aspectClass}`}>
           <img
             src={activeView.image}
-            alt={`AeroBoost ${activeView.label} preview`}
+            alt={`AeroBoost ${activeView.label}`}
             loading="lazy"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-contain"
           />
         </div>
 
@@ -120,30 +102,67 @@ export function SoftwarePreviewFrame({
   }
 
   if (slug === 'aerodisk') {
+    const views = [
+      {
+        id: 'dark',
+        label: isEn ? 'App Window' : 'Tampilan Asli',
+        image: '/images/aerodisk-real.png',
+        bg: 'bg-[#0B0F17]',
+        caption: isEn
+          ? 'Live screenshot of AeroDisk v1.1.0 on Windows.'
+          : 'Screenshot asli AeroDisk v1.1.0 di Windows.',
+      },
+      {
+        id: 'map',
+        label: isEn ? 'Storage Map' : 'Peta Disk',
+        image: '/images/aerodisk-overview.png',
+        bg: 'bg-slate-50',
+        caption: isEn
+          ? 'Visual color map showing your largest folders.'
+          : 'Peta warna untuk melihat folder paling besar.',
+      },
+    ];
+    const activeView = views[diskIndex];
+
     return (
-      <div className="flex flex-col overflow-hidden rounded-xl border border-white/85 bg-white/75 text-slate-900 shadow-sm backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/70 dark:text-slate-100">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 bg-white/60 px-3.5 py-2.5 dark:border-white/10 dark:bg-slate-900/60">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
-            <HardDrive className="h-3.5 w-3.5 text-[#0284C7] dark:text-sky-400" aria-hidden="true" />
-            <span>AeroDisk</span>
+      <div className="flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0C111C] text-slate-100 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/30 px-3.5 py-2.5">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
+            <HardDrive className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+            <span>AeroDisk · v1.1.0</span>
           </div>
-          <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-medium text-[#0284C7] dark:bg-sky-500/15 dark:text-sky-300">
-            v1.1.0 · Windows
-          </span>
+
+          <div className="flex items-center gap-1 rounded-full bg-white/10 p-0.5">
+            {views.map((view, idx) => (
+              <button
+                key={view.id}
+                type="button"
+                disabled={!interactive}
+                onClick={() => setDiskIndex(idx)}
+                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 ${
+                  idx === diskIndex
+                    ? 'bg-sky-400 text-slate-950'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {view.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className={`relative w-full overflow-hidden bg-slate-50 dark:bg-slate-950 ${aspectClass}`}>
+        <div className={`relative w-full overflow-hidden ${activeView.bg} ${aspectClass}`}>
           <img
-            src="/images/aerodisk-overview.png"
-            alt="AeroDisk storage map preview"
+            src={activeView.image}
+            alt={`AeroDisk ${activeView.label}`}
             loading="lazy"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-contain"
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 bg-white/60 px-3.5 py-2 text-[11px] text-slate-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300">
-          <span>{isEn ? 'Cleanup, safety check & PC care' : 'Bersihkan disk, cek keamanan & rawat PC'}</span>
-          <span className="font-medium text-emerald-700 dark:text-emerald-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/30 px-3.5 py-2 text-[11px] text-slate-300">
+          <span>{activeView.caption}</span>
+          <span className="font-medium text-emerald-400">
             {isEn ? '4 Themes · Offline' : '4 Tema · Offline'}
           </span>
         </div>
@@ -152,99 +171,35 @@ export function SoftwarePreviewFrame({
   }
 
   if (slug === 'aerocast') {
-    const routes = [
-      {
-        id: 'lan',
-        label: isEn ? 'Home Wi-Fi' : 'Wi-Fi Rumah',
-        url: 'http://192.168.1.14:8000',
-        latency: isEn ? 'Up to 60 FPS' : 'Hingga 60 FPS',
-        note: isEn
-          ? 'Smooth screen sharing over your home Wi-Fi.'
-          : 'Layar mulus lewat Wi-Fi rumah tanpa internet keluar.',
-      },
-      {
-        id: 'tunnel',
-        label: isEn ? 'Outside' : 'Luar Rumah',
-        url: 'https://cast-session.trycloudflare.com',
-        latency: isEn ? '6-Digit PIN' : 'PIN 6 Digit',
-        note: isEn
-          ? 'Open your PC from anywhere with one QR code and PIN.'
-          : 'Buka PC dari mana saja pakai satu QR code dan PIN.',
-      },
-    ];
-    const activeRoute = routes[castRouteIndex];
-
     return (
-      <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-white/20 bg-gradient-to-br from-[#0F172A] via-[#131F38] to-[#0B1120] text-slate-100 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/25 px-3.5 py-2.5">
+      <div className="flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0C111C] text-slate-100 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/30 px-3.5 py-2.5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
             <MonitorSmartphone className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
             <span>AeroCast · v0.1.7</span>
           </div>
-
-          <div className="flex items-center gap-1 rounded-full bg-white/10 p-0.5">
-            {routes.map((route, idx) => (
-              <button
-                key={route.id}
-                type="button"
-                disabled={!interactive}
-                onClick={() => setCastRouteIndex(idx)}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 ${
-                  idx === castRouteIndex
-                    ? 'bg-sky-400 text-slate-950'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                {route.label}
-              </button>
-            ))}
-          </div>
+          <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
+            {isEn ? 'App Window' : 'Tampilan Asli'}
+          </span>
         </div>
 
-        <div className={`flex flex-col justify-between p-4 sm:p-5 ${aspectClass}`}>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 backdrop-blur-md">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              <div>
-                <p className="text-xs font-semibold text-white">
-                  {isEn ? 'PC Ready · Random 6-Digit PIN' : 'PC Siap · PIN 6 Digit Acak'}
-                </p>
-                <p className="font-mono text-[11px] text-sky-300">{activeRoute.url}</p>
-              </div>
-            </div>
-            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-              {activeRoute.latency}
-            </span>
-          </div>
-
-          <div className="my-2 grid grid-cols-3 gap-2.5">
-            <div className="rounded-lg border border-white/10 bg-white/5 p-3">
-              <p className="text-[10px] text-slate-400">{isEn ? 'Smoothness' : 'Kehalusan'}</p>
-              <p className="mt-1 text-xs font-semibold text-white">15–60 FPS</p>
-            </div>
-            <div className="rounded-lg border border-white/10 bg-white/5 p-3">
-              <p className="text-[10px] text-slate-400">{isEn ? 'Sound' : 'Suara'}</p>
-              <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-sky-300">
-                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                {isEn ? 'PC Audio' : 'Suara PC'}
-              </p>
-            </div>
-            <div className="rounded-lg border border-white/10 bg-white/5 p-3">
-              <p className="text-[10px] text-slate-400">{isEn ? 'Phone' : 'Di HP'}</p>
-              <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
-                <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
-                {isEn ? 'No Install' : 'Tanpa Install'}
-              </p>
-            </div>
-          </div>
-
-          <p className="text-[11px] text-slate-300">{activeRoute.note}</p>
+        <div className={`relative w-full overflow-hidden bg-[#0B1220] ${aspectClass}`}>
+          <img
+            src="/images/aerocast-real.png"
+            alt="AeroCast real desktop window"
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-3.5 py-2 text-[11px] text-slate-300">
-          <span>{isEn ? 'Touch, mouse & keyboard' : 'Sentuh, mouse & keyboard'}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/30 px-3.5 py-2 text-[11px] text-slate-300">
+          <span>
+            {isEn
+              ? 'Live screenshot of AeroCast host on Windows.'
+              : 'Screenshot asli aplikasi AeroCast di Windows.'}
+          </span>
           <span className="font-medium text-sky-300">
-            {isEn ? 'Auto-Reconnect' : 'Sambung Ulang Otomatis'}
+            {isEn ? '15–60 FPS · No Phone App' : '15–60 FPS · Tanpa Install HP'}
           </span>
         </div>
       </div>
@@ -266,7 +221,7 @@ export function SoftwarePreviewFrame({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/25 px-3.5 py-2.5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
             <Camera className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-            <span>Aerocam · v1.0.3</span>
+            <span>Aerocam · v1.0.5</span>
           </div>
           <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
             {isEn ? 'No Watermark' : 'Tanpa Watermark'}
