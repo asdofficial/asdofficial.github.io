@@ -233,42 +233,6 @@ export function HomePage({ onOpenSoftware }: HomePageProps) {
         </div>
       </section>
 
-      {/* Stack Matrix */}
-      <section
-        id="teknologi"
-        className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"
-      >
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-sky-400">
-            {t.stack.eyebrow}
-          </p>
-          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
-            {t.stack.heading}
-          </h2>
-        </div>
-
-        <div className="glass-card mt-8 overflow-hidden rounded-2xl">
-          <div className="divide-y divide-slate-200/70 dark:divide-white/10">
-            {siteConfig.stackMatrix.map((row) => (
-              <div
-                key={row.layer}
-                className="grid grid-cols-1 gap-2 px-5 py-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-6"
-              >
-                <div className="font-display text-sm font-semibold text-slate-950 dark:text-white lg:col-span-3">
-                  {row.layer}
-                </div>
-                <div className="text-xs font-medium text-[#0284C7] dark:text-sky-400 lg:col-span-4">
-                  {row.tools}
-                </div>
-                <div className="text-xs leading-relaxed text-slate-600 dark:text-slate-300 lg:col-span-5">
-                  {row.rationale}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Public GitHub Repositories */}
       <GithubRepoSection onOpenSoftware={onOpenSoftware} />
 

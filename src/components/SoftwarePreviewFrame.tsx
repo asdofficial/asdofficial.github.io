@@ -42,32 +42,32 @@ export function SoftwarePreviewFrame({
         label: 'Dashboard',
         image: '/images/aeroboost-dashboard.jpg',
         caption: isEn
-          ? 'Main control panel: Gaming Boost, live FPS, GPU, and VRAM.'
-          : 'Panel kontrol utama: Gaming Boost, FPS live, GPU, dan VRAM.',
+          ? 'Main view: boost toggle, live FPS, GPU, and RAM.'
+          : 'Layar utama: tombol boost, FPS, GPU, dan RAM.',
       },
       {
         id: 'performance',
         label: 'Performance',
         image: '/images/aeroboost-performance.jpg',
         caption: isEn
-          ? 'Live frame time graph from Windows ETW with zero DLL injection.'
-          : 'Grafik frame time langsung dari Windows ETW tanpa injeksi DLL.',
+          ? 'Smoothness graph and live FPS during gameplay.'
+          : 'Grafik kelancaran game dan FPS saat bermain.',
       },
       {
         id: 'minimal',
         label: 'Minimal',
         image: '/images/aeroboost-minimal.jpg',
         caption: isEn
-          ? 'Compact HUD layout for quick on-screen monitoring.'
-          : 'Tampilan HUD ringkas untuk pemantauan cepat di layar.',
+          ? 'Compact view for quick checks on screen.'
+          : 'Tampilan ringkas untuk pantauan cepat di layar.',
       },
       {
         id: 'ingame',
         label: 'In-Game HUD',
         image: '/images/aeroboost-ingame.jpg',
         caption: isEn
-          ? 'Tested in anti-cheat games without touching process memory.'
-          : 'Diuji langsung di game dengan anti-cheat tanpa menyentuh memori.',
+          ? 'Tested in online games without touching game files.'
+          : 'Aman dipakai di game online tanpa menyentuh file game.',
       },
     ];
     const activeView = views[viewIndex];
@@ -77,7 +77,7 @@ export function SoftwarePreviewFrame({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/30 px-3.5 py-2.5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
             <Activity className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-            <span>AeroBoost.exe · v2.3.1</span>
+            <span>AeroBoost · v2.3.1</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-1 rounded-full bg-white/10 p-0.5">
@@ -112,7 +112,7 @@ export function SoftwarePreviewFrame({
           <span>{activeView.caption}</span>
           <span className="inline-flex items-center gap-1 font-medium text-emerald-400">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Zero DLL Injection
+            {isEn ? 'Anti-Cheat Safe' : 'Aman Anti-Cheat'}
           </span>
         </div>
       </div>
@@ -125,26 +125,26 @@ export function SoftwarePreviewFrame({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 bg-white/60 px-3.5 py-2.5 dark:border-white/10 dark:bg-slate-900/60">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
             <HardDrive className="h-3.5 w-3.5 text-[#0284C7] dark:text-sky-400" aria-hidden="true" />
-            <span>AeroDisk.exe</span>
+            <span>AeroDisk</span>
           </div>
           <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-medium text-[#0284C7] dark:bg-sky-500/15 dark:text-sky-300">
-            v1.1.0 · Tauri 2 + Rust
+            v1.1.0 · Windows
           </span>
         </div>
 
         <div className={`relative w-full overflow-hidden bg-slate-50 dark:bg-slate-950 ${aspectClass}`}>
           <img
             src="/images/aerodisk-overview.png"
-            alt="AeroDisk Storage Map and Largest Folders"
+            alt="AeroDisk storage map preview"
             loading="lazy"
             className="h-full w-full object-cover object-top"
           />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 bg-white/60 px-3.5 py-2 text-[11px] text-slate-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300">
-          <span>Deep Scan, Security Guard & Repair</span>
+          <span>{isEn ? 'Cleanup, safety check & PC care' : 'Bersihkan disk, cek keamanan & rawat PC'}</span>
           <span className="font-medium text-emerald-700 dark:text-emerald-400">
-            {isEn ? '4 Themes · 100% Offline' : '4 Tema · 100% Offline'}
+            {isEn ? '4 Themes · Offline' : '4 Tema · Offline'}
           </span>
         </div>
       </div>
@@ -155,21 +155,21 @@ export function SoftwarePreviewFrame({
     const routes = [
       {
         id: 'lan',
-        label: 'Wi-Fi LAN',
+        label: isEn ? 'Home Wi-Fi' : 'Wi-Fi Rumah',
         url: 'http://192.168.1.14:8000',
-        latency: '12 ms · DXGI 81+ FPS',
+        latency: isEn ? 'Up to 60 FPS' : 'Hingga 60 FPS',
         note: isEn
-          ? 'Low-latency local streaming with no external internet required.'
-          : 'Streaming lokal latensi rendah tanpa internet keluar.',
+          ? 'Smooth screen sharing over your home Wi-Fi.'
+          : 'Layar mulus lewat Wi-Fi rumah tanpa internet keluar.',
       },
       {
         id: 'tunnel',
-        label: 'Tunnel',
+        label: isEn ? 'Outside' : 'Luar Rumah',
         url: 'https://cast-session.trycloudflare.com',
-        latency: '38 ms · CSWSH Protected',
+        latency: isEn ? '6-Digit PIN' : 'PIN 6 Digit',
         note: isEn
-          ? 'Access outside your home network via one QR code and 6-digit PIN.'
-          : 'Akses dari luar jaringan rumah lewat satu QR code dan PIN 6 digit.',
+          ? 'Open your PC from anywhere with one QR code and PIN.'
+          : 'Buka PC dari mana saja pakai satu QR code dan PIN.',
       },
     ];
     const activeRoute = routes[castRouteIndex];
@@ -179,7 +179,7 @@ export function SoftwarePreviewFrame({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/25 px-3.5 py-2.5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
             <MonitorSmartphone className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-            <span>AeroCast Host · DWM Acrylic</span>
+            <span>AeroCast · v0.1.7</span>
           </div>
 
           <div className="flex items-center gap-1 rounded-full bg-white/10 p-0.5">
@@ -207,7 +207,7 @@ export function SoftwarePreviewFrame({
               <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
               <div>
                 <p className="text-xs font-semibold text-white">
-                  {isEn ? 'Host Active · Random 6-Digit PIN' : 'Host Aktif · PIN 6-Digit Acak'}
+                  {isEn ? 'PC Ready · Random 6-Digit PIN' : 'PC Siap · PIN 6 Digit Acak'}
                 </p>
                 <p className="font-mono text-[11px] text-sky-300">{activeRoute.url}</p>
               </div>
@@ -219,21 +219,21 @@ export function SoftwarePreviewFrame({
 
           <div className="my-2 grid grid-cols-3 gap-2.5">
             <div className="rounded-lg border border-white/10 bg-white/5 p-3">
-              <p className="text-[10px] text-slate-400">Frame Rate</p>
+              <p className="text-[10px] text-slate-400">{isEn ? 'Smoothness' : 'Kehalusan'}</p>
               <p className="mt-1 text-xs font-semibold text-white">15–60 FPS</p>
             </div>
             <div className="rounded-lg border border-white/10 bg-white/5 p-3">
-              <p className="text-[10px] text-slate-400">Audio</p>
+              <p className="text-[10px] text-slate-400">{isEn ? 'Sound' : 'Suara'}</p>
               <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-sky-300">
                 <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                WASAPI
+                {isEn ? 'PC Audio' : 'Suara PC'}
               </p>
             </div>
             <div className="rounded-lg border border-white/10 bg-white/5 p-3">
-              <p className="text-[10px] text-slate-400">Client</p>
+              <p className="text-[10px] text-slate-400">{isEn ? 'Phone' : 'Di HP'}</p>
               <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
                 <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
-                Browser Only
+                {isEn ? 'No Install' : 'Tanpa Install'}
               </p>
             </div>
           </div>
@@ -242,8 +242,10 @@ export function SoftwarePreviewFrame({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-3.5 py-2 text-[11px] text-slate-300">
-          <span>dxcam · simplejpeg · Auto-Reconnect</span>
-          <span className="font-medium text-sky-300">v0.1.7 · Setup_AeroCast.exe</span>
+          <span>{isEn ? 'Touch, mouse & keyboard' : 'Sentuh, mouse & keyboard'}</span>
+          <span className="font-medium text-sky-300">
+            {isEn ? 'Auto-Reconnect' : 'Sambung Ulang Otomatis'}
+          </span>
         </div>
       </div>
     );
@@ -251,11 +253,11 @@ export function SoftwarePreviewFrame({
 
   if (slug === 'aerocam') {
     const presets = [
-      { id: 'continuity', label: 'Continuity', desc: isEn ? 'Camera-first layout with a minimal status bar.' : 'Tata letak fokus kamera dengan bar status minimal.' },
-      { id: 'compact', label: 'Compact HUD', desc: isEn ? 'Slim panel built for a second monitor next to OBS.' : 'Panel ringkas untuk monitor kedua atau samping OBS.' },
-      { id: 'bento', label: 'Bento Grid', desc: isEn ? 'Overview of resolution, bitrate, and virtual cam status.' : 'Ringkasan resolusi, bitrate, dan status virtual cam.' },
-      { id: 'oled', label: 'Hybrid OLED', desc: isEn ? 'High-contrast dark surface for long streaming sessions.' : 'Kontras gelap hemat daya untuk sesi streaming panjang.' },
-      { id: 'aurora', label: 'Glass Aurora', desc: isEn ? 'Translucent glass layout tuned for Windows 11.' : 'Tampilan kaca transparan modern khas Windows 11.' },
+      { id: 'continuity', label: 'Continuity', desc: isEn ? 'Clean camera view with a minimal status bar.' : 'Layar kamera bersih dengan status ringkas.' },
+      { id: 'compact', label: 'Compact HUD', desc: isEn ? 'Small panel for a second screen next to OBS.' : 'Panel kecil untuk ditaruh di samping OBS.' },
+      { id: 'bento', label: 'Bento Grid', desc: isEn ? 'Quick view of video quality and camera status.' : 'Ringkasan kualitas video dan status kamera.' },
+      { id: 'oled', label: 'Hybrid OLED', desc: isEn ? 'Dark, calm layout for long calls or streams.' : 'Layar gelap yang nyaman untuk sesi lama.' },
+      { id: 'aurora', label: 'Glass Aurora', desc: isEn ? 'Modern translucent window for Windows 11.' : 'Tampilan kaca modern untuk Windows 11.' },
     ];
     const activePreset = presets[camPresetIndex];
 
@@ -264,10 +266,10 @@ export function SoftwarePreviewFrame({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/25 px-3.5 py-2.5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
             <Camera className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-            <span>Aerocam · WebRTC P2P LAN</span>
+            <span>Aerocam · v1.0.3</span>
           </div>
           <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-            v1.0.3 · Zero Watermark
+            {isEn ? 'No Watermark' : 'Tanpa Watermark'}
           </span>
         </div>
 
@@ -292,8 +294,10 @@ export function SoftwarePreviewFrame({
 
           <div className="my-2 rounded-lg border border-white/15 bg-white/5 p-3.5 backdrop-blur-md">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-white">Preset: {activePreset.label}</p>
-              <span className="text-[11px] text-emerald-300">720p / 1080p / 4K · 60fps</span>
+              <p className="text-xs font-semibold text-white">
+                {isEn ? 'Style' : 'Gaya'}: {activePreset.label}
+              </p>
+              <span className="text-[11px] text-emerald-300">720p / 1080p / 4K</span>
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
               {activePreset.desc}
@@ -302,19 +306,21 @@ export function SoftwarePreviewFrame({
 
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">
-              <p className="text-[10px] text-slate-400">{isEn ? 'Phone Source' : 'Sumber HP'}</p>
-              <p className="mt-0.5 text-xs font-semibold text-white">iOS Safari / Android Chrome</p>
+              <p className="text-[10px] text-slate-400">{isEn ? 'From Phone' : 'Dari HP'}</p>
+              <p className="mt-0.5 text-xs font-semibold text-white">iPhone & Android</p>
             </div>
             <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">
-              <p className="text-[10px] text-slate-400">Windows Output</p>
-              <p className="mt-0.5 text-xs font-semibold text-sky-300">Aerocam Virtual Camera</p>
+              <p className="text-[10px] text-slate-400">{isEn ? 'Works With' : 'Bisa Dipakai Di'}</p>
+              <p className="mt-0.5 text-xs font-semibold text-sky-300">Zoom, Meet, OBS</p>
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-3.5 py-2 text-[11px] text-slate-300">
-          <span>Zoom · Google Meet · Discord · OBS</span>
-          <span className="font-medium text-emerald-300">Ctrl+1..5 UI Presets</span>
+          <span>{isEn ? 'Just scan QR from your phone' : 'Tinggal scan QR dari HP'}</span>
+          <span className="font-medium text-emerald-300">
+            {isEn ? '1-Click Update' : 'Update 1 Klik'}
+          </span>
         </div>
       </div>
     );
@@ -324,21 +330,21 @@ export function SoftwarePreviewFrame({
     const noteViews = [
       {
         id: 'record',
-        label: isEn ? 'Background' : 'Rekam Latar',
-        title: isEn ? 'Active Recording · 14:28' : 'Rekaman Rapat Aktif · 14:28',
+        label: isEn ? 'Record' : 'Rekam',
+        title: isEn ? 'Recording · 14:28' : 'Sedang Merekam · 14:28',
         detail: isEn
-          ? 'Keeps recording when the screen locks (iOS UIBackgroundModes & Android Foreground Service).'
-          : 'Tetap berjalan saat layar terkunci (iOS UIBackgroundModes & Android Foreground Service).',
-        badge: 'expo-audio · Offline Safe',
+          ? 'Keeps recording even when your phone screen turns off.'
+          : 'Tetap merekam dengan aman walau layar HP terkunci atau mati.',
+        badge: isEn ? 'Screen-Off Safe' : 'Layar Mati Tetap Jalan',
       },
       {
         id: 'summary',
-        label: isEn ? 'AI Summary' : 'Ringkasan AI',
-        title: isEn ? 'Auto Summary (Gemini / Groq)' : 'Ringkasan Otomatis (Gemini / Groq)',
+        label: isEn ? 'Summary' : 'Ringkasan',
+        title: isEn ? 'Instant Summary' : 'Ringkasan Otomatis',
         detail: isEn
-          ? 'Full transcript, key decisions, and action items ready to copy.'
-          : 'Transkrip lengkap, poin keputusan rapat, dan daftar tindak lanjut siap disalin.',
-        badge: 'BYO API Key · Secure Store',
+          ? 'Turns audio into clear notes and key takeaways ready to copy.'
+          : 'Ubah suara rapat jadi teks dan poin penting yang siap disalin.',
+        badge: isEn ? 'Your Own AI Key' : 'Pakai Kunci AI Sendiri',
       },
     ];
     const activeNoteView = noteViews[noteViewIndex];
@@ -391,19 +397,21 @@ export function SoftwarePreviewFrame({
 
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">
-              <p className="text-[10px] text-slate-400">Stack</p>
-              <p className="mt-0.5 text-xs font-semibold text-white">React Native + Expo</p>
+              <p className="text-[10px] text-slate-400">{isEn ? 'Devices' : 'Perangkat'}</p>
+              <p className="mt-0.5 text-xs font-semibold text-white">iPhone & Android</p>
             </div>
             <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">
-              <p className="text-[10px] text-slate-400">Build</p>
-              <p className="mt-0.5 text-xs font-semibold text-emerald-300">.ipa & .apk (Actions)</p>
+              <p className="text-[10px] text-slate-400">{isEn ? 'Cost' : 'Biaya'}</p>
+              <p className="mt-0.5 text-xs font-semibold text-emerald-300">
+                {isEn ? 'No Subscription' : 'Tanpa Langganan'}
+              </p>
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/30 px-3.5 py-2 text-[11px] text-slate-300">
-          <span>{isEn ? 'Sideloadly / SideStore without a Mac' : 'Sideloadly / SideStore tanpa Mac'}</span>
-          <span className="font-medium text-sky-300">v1.0.0 · MIT</span>
+          <span>{isEn ? 'Install on iPhone without a Mac' : 'Pasang di iPhone tanpa Mac'}</span>
+          <span className="font-medium text-sky-300">v1.0.0 · Gratis</span>
         </div>
       </div>
     );
@@ -434,11 +442,11 @@ export function SoftwarePreviewFrame({
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 bg-white/60 px-3.5 py-2 text-[11px] text-slate-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300">
         <span>
           {isEn
-            ? 'Real-time interview teleprompter with Google sign-in'
-            : 'Teleprompter interview real-time dengan login Google'}
+            ? 'Short cues near your camera for calm interviews'
+            : 'Poin jawaban ringkas di dekat kamera saat interview'}
         </span>
         <span className="font-medium text-slate-800 dark:text-slate-100">
-          {isEn ? 'AI Practice & CV' : 'Mode Latihan AI & CV'}
+          {isEn ? 'Practice & CV' : 'Latihan & CV'}
         </span>
       </div>
     </div>

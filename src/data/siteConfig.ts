@@ -6,12 +6,6 @@ export interface PrincipleItem {
   description: string;
 }
 
-export interface StackRow {
-  layer: string;
-  tools: string;
-  rationale: string;
-}
-
 export interface CuratedRepo {
   name: string;
   fullName: string;
@@ -36,7 +30,6 @@ export interface SiteConfig {
   heroTitle: string;
   heroLead: string;
   principles: PrincipleItem[];
-  stackMatrix: StackRow[];
   curatedRepos: CuratedRepo[];
 }
 
@@ -48,67 +41,40 @@ const SHARED = {
   email: 'asdbusiness.official@gmail.com',
   location: 'Indonesia',
   role: 'Build Utility and Web Tools',
-  heroKicker: 'ASD Official · Build Utility and Web Tools · GitHub Pages',
+  heroKicker: 'ASD Official · Windows, HP & Web',
 };
 
 const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
   id: {
     ...SHARED,
-    heroTitle: 'Utilitas Windows portabel, aplikasi mobile, dan alat web yang ringan dan jelas.',
+    heroTitle: 'Aplikasi ringan untuk Windows, HP, dan web.',
     heroLead:
-      'Halaman resmi untuk proyek yang aktif dirawat di ASD Official: AeroBoost, AeroDisk, AeroCast, dan Aerocam untuk Windows, AeroNote untuk iOS dan Android, serta LayarKata di web.',
+      'Kumpulan alat yang saya buat untuk kebutuhan harian: bantu main game lebih mulus, rapikan penyimpanan, pakai HP jadi webcam, rekam rapat, dan latihan interview.',
     principles: [
       {
         index: '01.',
-        title: 'Non-destruktif dan bisa dibalikkan',
+        title: 'Aman dan bisa dikembalikan',
         description:
-          'Setiap perubahan power plan, tweak optimizer, atau rencana pembersihan file dicadangkan dan divalidasi lebih dulu. Setelan Windows otomatis pulih atau masuk Recycle Bin secara aman.',
+          'Setelan Windows yang diubah akan dicadangkan dulu. Kalau kamu mau berhenti atau menutup aplikasi, semuanya kembali seperti semula.',
       },
       {
         index: '02.',
-        title: 'Ringan tanpa instalasi rumit',
+        title: 'Ringan dan praktis',
         description:
-          'AeroBoost dan AeroDisk tersedia sebagai berkas .exe portabel, AeroCast berjalan tanpa aplikasi client di HP, Aerocam langsung terhubung lewat QR code, dan LayarKata aktif di browser.',
+          'Tinggal unduh dan buka tanpa proses pasang yang ribet. Sebagian besar aplikasi tidak butuh akun atau pengaturan panjang.',
       },
       {
         index: '03.',
-        title: 'Rilis jelas dan terukur',
+        title: 'Jelas dan terbuka',
         description:
-          'Setiap rilis publik di GitHub menyertakan berkas biner, catatan versi, dan checksum SHA-256 agar mudah diperiksa sebelum dijalankan.',
-      },
-    ],
-    stackMatrix: [
-      {
-        layer: 'Sistem & Pemindai Native',
-        tools: 'Rust · Tauri 2 · Python · Windows ETW · Win32 API',
-        rationale:
-          'Menangani deep scan NTFS, Security Guard, dan perbaikan sistem di AeroDisk serta telemetri FPS tanpa injeksi DLL di AeroBoost.',
-      },
-      {
-        layer: 'Streaming, Kamera & Host',
-        tools: 'FastAPI · DXGI (dxcam) · WebRTC P2P · AerocamVcam.dll · WASAPI',
-        rationale:
-          'Mengalirkan layar 81+ FPS dan audio sistem di AeroCast serta kamera/mikrofon HP 4K tanpa watermark di Aerocam.',
-      },
-      {
-        layer: 'Aplikasi Mobile & Desktop UI',
-        tools: 'React Native · Expo · expo-audio · Edge WebView2 · React 19 · TypeScript',
-        rationale:
-          'Menjalankan perekam latar belakang iOS/Android di AeroNote dan antarmuka responsif di seluruh aplikasi desktop serta web.',
-      },
-      {
-        layer: 'Backend Web, AI & Rilis',
-        tools: 'Node.js Worker · Firebase · Gemini / Groq AI · GitHub Releases · SHA-256',
-        rationale:
-          'Menangani transkripsi AI, kuota server-side LayarKata, serta distribusi biner publik lengkap dengan verifikasi checksum.',
+          'Setiap rilis publik di GitHub disertai catatan perubahan dan kode cek file (SHA-256) supaya kamu tahu file yang diunduh aman.',
       },
     ],
     curatedRepos: [
       {
         name: 'aerocam',
         fullName: 'asdofficial/aerocam',
-        description:
-          'Webcam dan mikrofon nirkabel ringan tanpa watermark untuk Windows 11 lewat QR code WebRTC P2P LAN.',
+        description: 'Pakai kamera dan mikrofon HP jadi webcam Windows tanpa watermark lewat scan QR.',
         language: 'TypeScript',
         stars: 0,
         license: 'MIT',
@@ -119,8 +85,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'aerodisk',
         fullName: 'asdofficial/aerodisk',
-        description:
-          'Penganalisis penyimpanan Windows, Security Guard offline, optimizer aman, dan diagnostik crash berbasis Tauri 2 dan Rust.',
+        description: 'Cek apa yang bikin disk penuh, bersihkan file sampah dengan aman, dan pantau kesehatan PC.',
         language: 'Rust',
         stars: 0,
         license: 'MIT',
@@ -131,8 +96,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'AeroNote',
         fullName: 'asdofficial/AeroNote',
-        description:
-          'Perekam suara latar belakang iOS dan Android dengan transkripsi serta ringkasan otomatis lewat Gemini atau Groq AI.',
+        description: 'Rekam suara rapat di HP meski layar mati, lalu ubah jadi teks dan ringkasan otomatis.',
         language: 'TypeScript',
         stars: 0,
         license: 'MIT',
@@ -143,8 +107,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'aerocast',
         fullName: 'asdofficial/aerocast',
-        description:
-          'Mirroring dan kontrol layar Windows jarak jauh langsung dari browser dengan streaming DXGI GPU dan audio WASAPI.',
+        description: 'Tampilkan dan kontrol layar PC dari browser HP atau laptop lain tanpa install aplikasi tambahan.',
         language: 'Python',
         stars: 0,
         license: 'MIT',
@@ -155,8 +118,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'aeroboost',
         fullName: 'asdofficial/aeroboost',
-        description:
-          'Game optimizer portabel yang bisa dibalikkan dan HUD FPS native berbasis Windows ETW tanpa injeksi DLL.',
+        description: 'Optimasi PC saat main game dengan tampilan FPS di layar yang aman untuk game online.',
         language: 'Python',
         stars: 0,
         license: 'MIT',
@@ -167,8 +129,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'asdofficial.github.io',
         fullName: 'asdofficial/asdofficial.github.io',
-        description:
-          'Portal resmi GitHub Pages untuk katalog rilis, dokumentasi arsitektur, dan tautan unduhan ASD Official.',
+        description: 'Halaman resmi ini untuk daftar aplikasi, panduan singkat, dan tautan unduhan.',
         language: 'TypeScript',
         stars: 0,
         license: 'MIT',
@@ -179,61 +140,34 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
   },
   en: {
     ...SHARED,
-    heroTitle: 'Portable Windows utilities, mobile apps, and lightweight web tools.',
+    heroTitle: 'Simple, lightweight apps for Windows, phones, and the web.',
     heroLead:
-      'The official index for actively maintained ASD Official projects: AeroBoost, AeroDisk, AeroCast, and Aerocam for Windows, AeroNote for iOS and Android, and LayarKata on the web.',
+      'A collection of everyday tools I build and maintain: smoother gaming, cleaner storage, using your phone as a webcam, recording meetings, and practicing interviews.',
     principles: [
       {
         index: '01.',
-        title: 'Non-destructive and reversible',
+        title: 'Safe and easy to undo',
         description:
-          'Every power plan change, optimizer tweak, or cleanup plan is backed up and verified before execution. Windows settings restore cleanly or move items to the Recycle Bin.',
+          'Any Windows setting we touch gets backed up first. When you turn things off or close the app, your PC goes right back to normal.',
       },
       {
         index: '02.',
-        title: 'Lightweight without heavy installers',
+        title: 'Light and ready to use',
         description:
-          'AeroBoost and AeroDisk ship as portable .exe binaries, AeroCast needs no phone client app, Aerocam pairs straight via QR code, and LayarKata runs right in the browser.',
+          'Just download and open without heavy setup. Most of our apps need no account or complicated configuration.',
       },
       {
         index: '03.',
-        title: 'Clear and verifiable releases',
+        title: 'Open and easy to verify',
         description:
-          'Public GitHub releases include standalone binaries, release notes, and SHA-256 checksums so every download can be checked before running.',
-      },
-    ],
-    stackMatrix: [
-      {
-        layer: 'Native Systems & Scanners',
-        tools: 'Rust · Tauri 2 · Python · Windows ETW · Win32 API',
-        rationale:
-          'Powers NTFS deep scanning, Security Guard, and repair tools in AeroDisk plus zero-injection FPS telemetry in AeroBoost.',
-      },
-      {
-        layer: 'Streaming, Camera & Host',
-        tools: 'FastAPI · DXGI (dxcam) · WebRTC P2P · AerocamVcam.dll · WASAPI',
-        rationale:
-          'Streams 81+ FPS screen capture and system audio in AeroCast, and zero-watermark 4K phone video/mic in Aerocam.',
-      },
-      {
-        layer: 'Mobile & Desktop UI',
-        tools: 'React Native · Expo · expo-audio · Edge WebView2 · React 19 · TypeScript',
-        rationale:
-          'Drives background iOS/Android recording in AeroNote and responsive interfaces across all desktop and web apps.',
-      },
-      {
-        layer: 'Web Backend, AI & Releases',
-        tools: 'Node.js Worker · Firebase · Gemini / Groq AI · GitHub Releases · SHA-256',
-        rationale:
-          'Handles AI transcription, server-side quotas for LayarKata, and public binary distribution with checksum verification.',
+          'Every public GitHub release comes with clear update notes and a file check code (SHA-256) so you know what you are downloading.',
       },
     ],
     curatedRepos: [
       {
         name: 'aerocam',
         fullName: 'asdofficial/aerocam',
-        description:
-          'Lightweight zero-watermark wireless phone webcam and mic bridge for Windows 11 via WebRTC P2P LAN.',
+        description: 'Use your phone camera and mic as a Windows webcam with no watermark, paired via QR code.',
         language: 'TypeScript',
         stars: 0,
         license: 'MIT',
@@ -244,8 +178,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'aerodisk',
         fullName: 'asdofficial/aerodisk',
-        description:
-          'Windows storage analyzer, offline Security Guard, safe optimizer, and crash diagnostics built with Tauri 2 and Rust.',
+        description: 'See what fills up your drive, clean junk files safely, and check basic PC health.',
         language: 'Rust',
         stars: 0,
         license: 'MIT',
@@ -256,8 +189,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'AeroNote',
         fullName: 'asdofficial/AeroNote',
-        description:
-          'Lightweight iOS and Android background voice recorder with Gemini or Groq AI transcription and summaries.',
+        description: 'Record meetings on your phone with the screen off and turn them into transcripts and summaries.',
         language: 'TypeScript',
         stars: 0,
         license: 'MIT',
@@ -268,8 +200,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'aerocast',
         fullName: 'asdofficial/aerocast',
-        description:
-          'Browser-based remote screen mirroring and control for Windows with DXGI GPU streaming and WASAPI audio.',
+        description: 'View and control your Windows PC from a phone or laptop browser with no extra app needed.',
         language: 'Python',
         stars: 0,
         license: 'MIT',
@@ -280,8 +211,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'aeroboost',
         fullName: 'asdofficial/aeroboost',
-        description:
-          'Portable, reversible Windows game optimizer and native ETW FPS HUD with zero DLL injection.',
+        description: 'Keep games running smoothly with a clean on-screen FPS counter safe for online games.',
         language: 'Python',
         stars: 0,
         license: 'MIT',
@@ -292,8 +222,7 @@ const SITE_CONFIG_BY_LANG: Record<Lang, SiteConfig> = {
       {
         name: 'asdofficial.github.io',
         fullName: 'asdofficial/asdofficial.github.io',
-        description:
-          'Official GitHub Pages portal for ASD Official release indexes, architecture docs, and download links.',
+        description: 'This official site listing all apps, simple guides, and download links.',
         language: 'TypeScript',
         stars: 0,
         license: 'MIT',

@@ -7,7 +7,6 @@ export type AppRoute =
 
 const HOME_SECTIONS = new Set([
   'perangkat-lunak',
-  'teknologi',
   'repositori',
   'kontak',
 ]);

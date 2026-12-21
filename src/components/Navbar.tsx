@@ -17,7 +17,6 @@ export function Navbar({ currentView, onNavigateHome }: NavbarProps) {
 
   const navItems = [
     { label: t.software, section: 'perangkat-lunak' },
-    { label: t.tech, section: 'teknologi' },
     { label: t.repos, section: 'repositori' },
     { label: t.contact, section: 'kontak' },
   ] as const;

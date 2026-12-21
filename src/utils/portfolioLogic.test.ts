@@ -18,13 +18,13 @@ test('parseRoute resolves root, section anchors, all 6 software slugs, and 404s'
     view: 'home',
     section: 'perangkat-lunak',
   });
-  assert.deepEqual(parseRoute('#teknologi', VALID_SLUGS), {
-    view: 'home',
-    section: 'teknologi',
-  });
   assert.deepEqual(parseRoute('#repositori', VALID_SLUGS), {
     view: 'home',
     section: 'repositori',
+  });
+  assert.deepEqual(parseRoute('#kontak', VALID_SLUGS), {
+    view: 'home',
+    section: 'kontak',
   });
   assert.deepEqual(parseRoute('#/software/aeroboost', VALID_SLUGS), {
     view: 'software',
@@ -85,6 +85,6 @@ test('filterShortcuts matches action, group, and key labels case-insensitively',
   const aeroShortcuts = SOFTWARE_PROJECTS[0].shortcuts;
   assert.equal(filterShortcuts(aeroShortcuts, '').length, aeroShortcuts.length);
   assert.equal(filterShortcuts(aeroShortcuts, 'tema').length, 3);
-  assert.equal(filterShortcuts(aeroShortcuts, 'emptyworkingset').length, 1);
+  assert.equal(filterShortcuts(aeroShortcuts, 'ram').length, 1);
   assert.equal(filterShortcuts(aeroShortcuts, 'tidak-ketemu').length, 0);
 });

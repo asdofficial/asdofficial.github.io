@@ -42,16 +42,6 @@ export function Footer({ onNavigateHome, onOpenSoftware }: FooterProps) {
             </a>
           ))}
           <a
-            href="#teknologi"
-            onClick={(event) => {
-              event.preventDefault();
-              onNavigateHome('teknologi');
-            }}
-            className="transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-          >
-            {t.nav.tech}
-          </a>
-          <a
             href="#repositori"
             onClick={(event) => {
               event.preventDefault();
