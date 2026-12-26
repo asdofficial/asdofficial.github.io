@@ -199,7 +199,7 @@ export function SoftwarePreviewFrame({
               : 'Screenshot asli aplikasi AeroCast di Windows.'}
           </span>
           <span className="font-medium text-sky-300">
-            {isEn ? '15–60 FPS · No Phone App' : '15–60 FPS · Tanpa Install HP'}
+            {isEn ? '15-60 FPS · No Phone App' : '15-60 FPS · Tanpa Install HP'}
           </span>
         </div>
       </div>
@@ -221,7 +221,7 @@ export function SoftwarePreviewFrame({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/25 px-3.5 py-2.5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
             <Camera className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-            <span>Aerocam · v1.0.5</span>
+            <span>Aerocam · v1.0.6</span>
           </div>
           <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
             {isEn ? 'No Watermark' : 'Tanpa Watermark'}
@@ -366,7 +366,9 @@ export function SoftwarePreviewFrame({
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/30 px-3.5 py-2 text-[11px] text-slate-300">
           <span>{isEn ? 'Install on iPhone without a Mac' : 'Pasang di iPhone tanpa Mac'}</span>
-          <span className="font-medium text-sky-300">v1.0.0 · Gratis</span>
+          <span className="font-medium text-sky-300">
+            {isEn ? 'v1.0.0 · Free' : 'v1.0.0 · Gratis'}
+          </span>
         </div>
       </div>
     );

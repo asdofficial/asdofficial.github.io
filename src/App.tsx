@@ -127,7 +127,7 @@ function AppContent() {
         </main>
       )}
 
-      <Footer onNavigateHome={navigateHome} onOpenSoftware={openSoftware} />
+      <Footer onNavigateHome={navigateHome} />
     </div>
   );
 }

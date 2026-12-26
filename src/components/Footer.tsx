@@ -4,7 +4,6 @@ import { getSiteConfig } from '../data/siteConfig';
 
 interface FooterProps {
   onNavigateHome: (section?: string) => void;
-  onOpenSoftware: (slug: string) => void;
 }
 
 export function Footer({ onNavigateHome }: FooterProps) {
